@@ -18,8 +18,6 @@ export const skillPath = path.join(
 // Backticked snake_case words in the skill that are error codes or states,
 // not tools.
 const NON_TOOL_CODES = new Set([
-  "onboarding_rate_limited",
-  "organisation_setup_required",
   "organisation_subscription_required",
   "plan_limit_reached",
 ]);

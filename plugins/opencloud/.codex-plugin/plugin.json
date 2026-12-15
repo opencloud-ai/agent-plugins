@@ -1,6 +1,6 @@
 {
   "name": "opencloud",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Make, change and look after full-stack web apps for your team, right from ChatGPT or Codex. OpenCloud hosts them with a database, sign-in and storage, and keeps them running.",
   "author": {
     "name": "OpenCloud",
@@ -22,7 +22,7 @@
   "interface": {
     "displayName": "OpenCloud",
     "shortDescription": "Build and deploy web apps",
-    "longDescription": "Build, change and run full-stack web apps on OpenCloud from ChatGPT or Codex. Describe the app you need: the plugin creates it, writes and validates its source, and runs it in an isolated preview with made-up data so you can try it before anything goes live. When you're ready, it publishes the exact version that passed its checks, verifies the live app and gives you its HTTPS address.\n\nOpenCloud apps include a PostgreSQL database with row-level security, sign-in, file storage, realtime updates, server Functions, scheduled jobs, backups, logs and metrics. The plugin can also check an app's health, deployments, usage and alerts, make backups, and create secrets without showing their values.\n\nFor teams and organisations that want their own web apps, whether or not they write code. You need an OpenCloud account in an organisation, and the plugin works only with apps that account can open.",
+    "longDescription": "Build, change and run full-stack web apps on OpenCloud from ChatGPT or Codex. Describe the app you need: the plugin creates it, writes and validates its source, and runs it in an isolated preview with made-up data so you can try it before anything goes live. When you're ready, it publishes the exact version that passed its checks, verifies the live app and gives you its HTTPS address.\n\nOpenCloud apps include a PostgreSQL database with row-level security, sign-in, file storage, realtime updates, server Functions, scheduled jobs, logs, and alerts. The plugin can also check an app's health, deployments, usage, logs, cron history, and background jobs, roll back to a prior release when asked, and create secrets without showing their values.\n\nFor teams and organisations that want their own web apps, whether or not they write code. You need an OpenCloud account in an organisation, and the plugin works only with apps that account can open.",
     "developerName": "OpenCloud",
     "category": "Developer Tools",
     "capabilities": [
@@ -72,10 +72,10 @@
               "expected_behavior": "Checks the app's secrets first; if REVIEW_SIGNING_KEY already exists, it says the new value replaces the old one before going ahead. It generates the key inside OpenCloud and lists the secrets again to confirm that REVIEW_SIGNING_KEY is stored. The value never appears in the conversation. In a session with a terminal, such as Codex, the same steps may run through the OpenCloud CLI instead of these tools."
             },
             {
-              "description": "Back up an app before a risky change.",
-              "prompt": "Before I change OpenCloud Review Tasks, make a backup and show it to me with the two most recent deployments. Don't restore or roll back anything.",
-              "tools_triggered": "list_apps, create_backup, get_operation, list_backups, list_deployments",
-              "expected_behavior": "Creates a backup, shows the new backup with its state and time, and lists the two most recent deployments with their versions and states. Calls neither restore_backup nor rollback_app and doesn't claim anything was restored. In a session with a terminal, such as Codex, the same steps may run through the OpenCloud CLI instead of these tools."
+              "description": "Inspect immutable deployments and recent logs without changing anything.",
+              "prompt": "Show me the two most recent deployments for OpenCloud Review Tasks, inspect the active release details, and check recent logs for errors. Don't roll back or change anything.",
+              "tools_triggered": "list_apps, get_app, list_deployments, get_deployment, query_logs",
+              "expected_behavior": "Lists the two most recent deployments with their versions and states, inspects the active deployment, and checks recent logs without changing anything. Calls neither rollback_app nor configure_app and does not mutate the app. In a session with a terminal, such as Codex, the same steps may run through the OpenCloud CLI instead of these tools."
             }
           ],
           "negative": [
@@ -97,7 +97,7 @@
         "commerce_description": "The plugin doesn't sell anything or take payments."
       },
       "publication": {
-        "release_notes": "First directory release of the OpenCloud plugin. It connects to OpenCloud's hosted tools at https://mcp.opencloud.ai and adds a workflow skill for building, previewing, publishing and operating OpenCloud apps. In sessions with a terminal, such as Codex, the skill first tries the OpenCloud command-line tool and uses the hosted tools when it cannot install or run it."
+        "release_notes": "OpenCloud 1.2.0 aligns the plugin skill and review cases with the curated OAuth-only store tool surface on https://mcp.opencloud.ai (including browser OAuth sign-up and refresh tokens), removes retired onboarding and non-store tools from the skill, and keeps exact-revision preview, verification, publishing, and secret-handling rules."
       }
     }
   }

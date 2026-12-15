@@ -23,16 +23,18 @@ Claude Desktop, Claude mobile, Cowork and Claude Code.
   Claude merges the two into one tool set
 - **Transport:** Streamable HTTP
 - **URL model:** **Universal URL**: every user connects to the same URL
-- **Authentication requirement:** **Required when the server asks**. The
-  server starts without sign-in. Tools that need an account answer with HTTP
-  401 and a `WWW-Authenticate` challenge, and the client then runs OAuth.
+- **Authentication requirement:** **Required (OAuth 2.0 on every tool call)**.
+  `initialize` and `tools/list` support standard connector discovery; every tool
+  call on `https://mcp.opencloud.ai` requires OAuth and answers unauthenticated
+  calls with HTTP 401 and a `WWW-Authenticate` challenge.
 - **Authentication method:** **OAuth sign-in**, with Claude registering
   itself through dynamic client registration. The MCP server publishes
   protected-resource metadata. OpenCloud's authorization server supports
-  dynamic client registration, PKCE S256 and the `mcp:tools` scope, and
-  doesn't accept Client ID Metadata Documents yet. There are no
-  Anthropic-held client credentials to enter. The docs prefer a Client ID
-  Metadata Document or Anthropic-held credentials for busy servers, because
+  dynamic client registration, PKCE S256, `mcp:tools` and `offline_access`
+  scopes, rotating `refresh_token` grants, and RFC 7009 token revocation at
+  `/oauth/revoke`, and doesn't accept Client ID Metadata Documents yet. There
+  are no Anthropic-held client credentials to enter. The docs prefer a Client
+  ID Metadata Document or Anthropic-held credentials for busy servers, because
   dynamic registration creates a client on every fresh connection.
 - **Data access:** Read and write
 - **MCP App UI:** None
@@ -49,8 +51,8 @@ once published.
 - **One-liner:** Build and operate full-stack apps with Claude
 - **Description:** OpenCloud lets Claude create, edit, validate, preview,
   deploy, and operate full-stack web apps. It provides hosted PostgreSQL, Auth,
-  Storage, Realtime, Functions, cron, observability, backups, HTTPS releases,
-  and rollback workflows. Draft revisions are validated and exercised in an
+  Storage, Realtime, Functions, cron, observability, HTTPS releases, and
+  guarded rollback workflows. Draft revisions are validated and exercised in an
   isolated development environment before exact-revision promotion, and
   production verification supplies evidence before Claude reports success.
 - **Categories:** Developer tools; Productivity
@@ -66,17 +68,16 @@ once published.
 1. Create and deploy a private full-stack app from a product brief.
 2. Safely change an existing app while preserving data and verifying the exact
    revision before promotion.
-3. Inspect app health, deployments, usage, alerts, metrics, and bounded logs.
-4. Add Functions, cron jobs, Storage, Realtime, backups, and secret bindings
-   without exposing secret values in the conversation.
+3. Inspect app health, deployments, usage, alerts, cron history, background
+   jobs, and bounded logs.
+4. Add Functions, cron jobs, Storage, Realtime, and secret bindings without
+   exposing secret values in the conversation.
 
-What users need before they connect: an OpenCloud account in an
-organisation. A new user can start from the connector: the passwordless
-onboarding flow creates the account, the user confirms it through OpenCloud's
-email, then creates or joins an organisation. To build and deploy apps, the
-organisation needs OpenCloud's Cloud plan, which starts with a 14-day trial
-that requires a card. Returning users complete OAuth outside the
-conversation.
+What users need before they connect: an OpenCloud account in a workspace. Both
+returning users and new users complete browser OAuth sign-in outside the
+conversation — new users create their account and initial workspace during
+OpenCloud's OAuth sign-in flow. To build and deploy apps, the workspace needs
+an eligible OpenCloud plan.
 
 ## Company
 
@@ -111,9 +112,8 @@ Before submitting through the developer portal at
    narrow description, and the applicable read/write annotations. The portal
    syncs the tools from the server and flags any tool missing a title or
    annotation. Keep the safe `GET` and `HEAD` methods in `request_dev_app` and
-   fixture writes in `create_dev_data_row`, `create_dev_data_rows`,
-   `update_dev_data_row` and `delete_dev_data_row`; do not combine them into a
-   catch-all request tool.
+   fixture writes in `create_dev_data_rows`, `update_dev_data_row` and
+   `delete_dev_data_row`; do not combine them into a catch-all request tool.
 5. Run the five positive and three negative review cases from
    `plugins/opencloud/.codex-plugin/plugin.json` with the account and fixture
    described in `submission/test-cases.md`.

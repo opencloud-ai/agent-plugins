@@ -36,13 +36,13 @@ organisation with:
 - a declared `tasks_created` counter and one warning alert rule on it.
 
 Keep the fixture's source so you can build it again. Running the cases changes
-it: P1 creates a new app, P2 adds a priority field with a new migration, P4
-stores or replaces the `REVIEW_SIGNING_KEY` secret and P5 adds a backup. P2
-shows its migration and new release only on its first run after a reset; a
-later run finds the priority field already there, says so and adds no second
-migration, which its expected behaviour allows. Reset the fixture after every
-rehearsal and before each submission, so reviewers start from the original
-state:
+it: P1 creates a new app, P2 adds a priority field with a new migration, and P4
+stores or replaces the `REVIEW_SIGNING_KEY` secret (P3 and P5 are read-only
+inspection cases). P2 shows its migration and new release only on its first run
+after a reset; a later run finds the priority field already there, says so and
+adds no second migration, which its expected behaviour allows. Reset the fixture
+after every rehearsal and before each submission, so reviewers start from the
+original state:
 
 1. Delete the apps P1 created.
 2. Delete **OpenCloud Review Tasks** and build it again from the saved

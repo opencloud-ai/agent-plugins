@@ -166,27 +166,40 @@ test("the skill names OpenCloud's current tools and keeps its safety rules", asy
     assert.ok(skill.includes(phrase), `SKILL.md mentions ${phrase}`);
   }
 
-  // Names the 1.0 skill still used after the server dropped them, and
-  // Sprout's own identifiers.
+  const tools = skillToolNames(skill);
+
+  // Names removed from the curated OAuth-only store root, older 1.0 tools,
+  // and Sprout's own identifiers.
   for (const retired of [
     "get_opencloud_session",
     "invoke_dev_function",
     "mutate_dev_data",
+    "start_onboarding",
+    "complete_onboarding",
+    "create_dev_data_row",
+    "inject_dev_email",
+    "query_metrics",
+    "create_backup",
+    "list_backups",
     "connect_sprout",
     "sprout-skill",
   ]) {
-    assert.ok(!skill.includes(retired), `SKILL.md does not mention ${retired}`);
+    assert.ok(
+      !tools.includes(retired) && !skill.includes(`\`${retired}\``),
+      `SKILL.md does not mention ${retired}`,
+    );
   }
 
-  const tools = skillToolNames(skill);
   for (const core of [
     "list_apps",
-    "start_onboarding",
+    "list_workspaces",
     "create_app",
     "validate_draft",
     "verify_dev_session",
     "promote_dev_revision",
     "verify_app",
+    "get_deployment",
+    "query_logs",
   ]) {
     assert.ok(tools.includes(core), `SKILL.md uses ${core}`);
   }
