@@ -37,24 +37,13 @@ and whether it is private or public.
 
 ## Connect
 
-1. Call `list_apps`, or `get_app` when you know the app. If OpenCloud asks for
-   sign-in, the client shows it and the person completes it there. An empty
-   list is fine.
-2. For someone new to OpenCloud, ask once for their email, agree the project
-   name and visibility, and call `start_onboarding`. Give them the returned
-   `launchUrl` as the main link to follow. After they confirm the email, call
-   `complete_onboarding` with the same onboarding ID.
-   - Never start a second request for the same email. If
-     `verification.emailSent` is false, tell them and call
-     `start_onboarding` again shortly with the same details.
-   - `organisation_setup_required` means they must first create or join an
-     organisation through `launchUrl`. Call `complete_onboarding` again once
-     they have.
-   - `onboarding_rate_limited` means they already have several emails: use
-     the latest one, or `connect_opencloud` for an existing account.
-   - If the chat lost its OpenCloud session after they confirmed, or
-     `complete_onboarding` returns `ready` with a null credential, call
-     `connect_opencloud`.
+1. Call `list_apps`, or `get_app` when you know the app. Every tool on
+   `https://mcp.opencloud.ai` uses OAuth: if OpenCloud asks for sign-in, the
+   client opens OpenCloud's sign-in page where returning users sign in and new
+   users create their account and workspace. An empty list is fine.
+2. If `create_app` returns `WORKSPACE_REQUIRED`, call `list_workspaces`, show
+   the person the choices, ask which workspace to use, and retry with its
+   `workspaceId`. Never choose a workspace for them.
 3. To reconnect an existing account, call `connect_opencloud`.
 4. `plan_limit_reached` names the limit and may include an `upgradeUrl`.
    `organisation_subscription_required` means the organisation can't build
@@ -63,8 +52,8 @@ and whether it is private or public.
 
 ## Build or change an app
 
-1. For another app on a connected account, call `create_app` with the agreed
-   name and visibility. To change an app, use its ID from `list_apps`.
+1. For a new app, call `create_app` with the agreed name and visibility. To
+   change an app, use its ID from `list_apps`.
 2. Call `get_app_starter` with the app ID and every capability the request
    needs: `auth`, `data`, `files`, `functions`, `jobs`, `ai`, `email`,
    `notifications`, `realtime`, `telemetry`, `cron` or `integrations`.
@@ -80,11 +69,11 @@ and whether it is private or public.
 6. Call `start_dev_session` for that validated revision. After each later
    change, validate again and call `apply_dev_revision`.
 7. Check the preview with `request_dev_app`. Add made-up test data with
-   `create_dev_data_row`, `create_dev_data_rows`, `update_dev_data_row` and
-   `delete_dev_data_row`. Use every Function the way the app uses it, then
-   check `list_dev_invocations`. For email, use `list_dev_email_captures`,
-   `get_dev_email_capture` and `inject_dev_email` with reserved `.test`
-   addresses. For notifications, use `list_dev_notification_captures`.
+   `create_dev_data_rows`, `update_dev_data_row` and `delete_dev_data_row`.
+   Use every Function the way the app uses it, then check
+   `list_dev_invocations`. For email, use `list_dev_email_captures` and
+   `get_dev_email_capture`. For notifications, use
+   `list_dev_notification_captures`.
 8. When the person wants to look before anything goes live, give them
    `browserPreviewUrl`, never the raw `previewUrl`. It opens the app in a
    window marked **Not live**, with made-up data. If they asked not to
@@ -109,10 +98,12 @@ verification is not a published app. Never say it is.
 ## Look after a live app
 
 - To see how an app is doing, use `get_app`, `get_agent_feed`,
-  `list_deployments`, `get_usage`, `list_alert_rules`, `query_logs` and
-  `query_metrics`. They change nothing.
-- Before a risky change, offer `create_backup`. `list_backups` shows the
-  restore points.
+  `list_deployments`, `get_deployment`, `get_usage`, `list_alert_rules`,
+  `query_logs`, `list_cron_invocations`, `list_background_jobs` and
+  `get_background_job`. They change nothing.
+- To roll back to an earlier release when explicitly asked, use `rollback_app`,
+  follow `get_operation` to completion, then run `verify_app` and follow
+  `get_verification_run` until it finishes.
 
 ## Keep people and their data safe
 
@@ -124,8 +115,9 @@ verification is not a published app. Never say it is.
   check `list_secrets` first and say so before replacing one.
 - Dev sessions hold only made-up data. Never read or change the live app to
   work around something the dev session can't do.
-- Restore a backup, roll back, delete a secret or domain, or change who can
-  use an app only when the person asks for that exact change.
+- Roll back (`rollback_app`), delete a secret (`delete_secret`), or change who
+  can use an app (`configure_app`) only when the person asks for that exact
+  change.
 - Work only on apps the signed-in person can open. When OpenCloud refuses
   access, say so and don't look for another way in.
 
