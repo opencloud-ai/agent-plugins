@@ -1,7 +1,7 @@
 {
   "name": "opencloud",
   "displayName": "OpenCloud",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Make, change and look after full-stack web apps for your team, right from Claude. OpenCloud hosts them with a database, sign-in and storage, and keeps them running.",
   "author": {
     "name": "OpenCloud",

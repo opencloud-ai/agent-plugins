@@ -21,10 +21,11 @@ the ZIP that `npm run package:openai` builds in `dist/`.
   `extensions.com.openai`. They import read-only; change them in the
   manifest and upload a new ZIP.
 - **MCP server:** `https://mcp.opencloud.ai`, the canonical curated OAuth-only
-  store endpoint. OAuth details come from discovery: protected-resource
-  metadata, PKCE S256, dynamic client registration, `offline_access` /
-  rotating `refresh_token` grants, and `/oauth/revoke` at
-  `https://auth.opencloud.ai`.
+  store endpoint. `.mcp.json` explicitly declares
+  `extensions["com.openai"].auth` (`type: "oauth"`, `client.mode: "dcr"`,
+  `authorizationUrl`, `tokenUrl`, `registrationUrl`, and
+  `baseScopes: ["mcp:tools", "offline_access"]`) as required for OpenAI public
+  directory uploads, matching discovery metadata at `https://auth.opencloud.ai`.
 
 ## What the portal needs besides the ZIP
 

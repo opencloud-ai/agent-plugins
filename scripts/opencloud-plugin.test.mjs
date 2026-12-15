@@ -135,7 +135,24 @@ test("the connector is the canonical OpenCloud MCP host", async () => {
   // setup guide tells people to add this exact URL, not the /mcp alias.
   assert.deepEqual(await readJson("plugins/opencloud/.mcp.json"), {
     mcpServers: {
-      opencloud: { type: "http", url: endpoint },
+      opencloud: {
+        type: "http",
+        url: endpoint,
+        extensions: {
+          "com.openai": {
+            auth: {
+              type: "oauth",
+              authorizationUrl: "https://auth.opencloud.ai/oauth/authorize",
+              tokenUrl: "https://auth.opencloud.ai/oauth/token",
+              registrationUrl: "https://auth.opencloud.ai/oauth/register",
+              client: {
+                mode: "dcr",
+              },
+              baseScopes: ["mcp:tools", "offline_access"],
+            },
+          },
+        },
+      },
     },
   });
   const skillAgent = await readFile(

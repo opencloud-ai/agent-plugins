@@ -1,4 +1,4 @@
-# Claude plugin 1.2.0 submission
+# Claude plugin 1.2.1 submission
 
 Claude's directory lists a plugin and a connector separately. Submit both
 from the one Claude organisation that should own them long term: first the
@@ -29,7 +29,7 @@ same organisation submits both.
 2. On the **Source** step, enter:
    - **Repository:** `opencloud-ai/agent-plugins`
    - **Plugin path:** `plugins/opencloud`
-   - **Branch or tag:** the release tag, now `v1.2.0`. A tag keeps the
+   - **Branch or tag:** the release tag, now `v1.2.1`. A tag keeps the
      directory on tagged releases, the ones the platform's catalogs pin. If
      you track `main` instead, every merge that touches `plugins/opencloud`
      becomes a directory version, so it must raise `version` in both
@@ -91,7 +91,7 @@ plugin is with a reviewer.
 ## Listing values
 
 - **Name:** OpenCloud
-- **Version:** 1.2.0
+- **Version:** 1.2.1
 - **Plugin identifier:** `opencloud`
 - **Description:** Make, change and look after full-stack web apps for your
   team, right from Claude. OpenCloud hosts them with a database, sign-in and
@@ -111,12 +111,12 @@ plugin is with a reviewer.
 
 ## Release notes
 
-OpenCloud 1.2.0 aligns the plugin skill and review cases with the curated
-45-tool OAuth-only store surface on `https://mcp.opencloud.ai`. It uses browser
-OAuth for both sign-in and new-account signup, removes retired onboarding and
-non-store tools from the skill, uses the OpenCloud CLI in sessions with a
-terminal, and keeps the exact-revision preview, verification, publishing, and
-secret-handling rules. The plugin starts enabled once installed.
+OpenCloud 1.2.1 adds the explicit OpenAI directory OAuth DCR metadata under
+`extensions["com.openai"].auth` in `.mcp.json` while keeping the 1.2.0 curated
+45-tool OAuth-only store skill, browser OAuth sign-in/signup flow, OpenCloud
+CLI path in terminal sessions, exact-revision preview/verification/publishing
+and secret-handling rules, and enabled-by-default behavior unchanged for
+Claude.
 
 ## Checks before each submission
 
