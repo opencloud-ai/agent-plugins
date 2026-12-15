@@ -1,6 +1,6 @@
 {
   "name": "opencloud",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Make, change and look after full-stack web apps for your team, right from ChatGPT or Codex. OpenCloud hosts them with a database, sign-in and storage, and keeps them running.",
   "author": {
     "name": "OpenCloud",
@@ -97,7 +97,7 @@
         "commerce_description": "The plugin doesn't sell anything or take payments."
       },
       "publication": {
-        "release_notes": "OpenCloud 1.2.0 aligns the plugin skill and review cases with the curated OAuth-only store tool surface on https://mcp.opencloud.ai (including browser OAuth sign-up and refresh tokens), removes retired onboarding and non-store tools from the skill, and keeps exact-revision preview, verification, publishing, and secret-handling rules."
+        "release_notes": "OpenCloud 1.2.1 adds the explicit OpenAI directory OAuth DCR configuration (extensions.com.openai.auth) to .mcp.json while keeping the curated 45-tool OAuth-only store skill, review cases, and safety rules from 1.2.0."
       }
     }
   }
