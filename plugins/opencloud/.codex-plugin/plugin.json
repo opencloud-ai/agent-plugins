@@ -97,7 +97,7 @@
         "commerce_description": "The plugin doesn't sell anything or take payments."
       },
       "publication": {
-        "release_notes": "OpenCloud 1.2.4 makes the plugin skill fully self-contained on the declared OpenCloud MCP connector across every client (web, desktop, mobile, and Codex), removing runtime external instruction fetches and CLI installation steps."
+        "release_notes": "OpenCloud 1.2.4 makes the plugin skill fully self-contained on the declared OpenCloud MCP connector across ChatGPT (web, desktop, and mobile) and Codex, removing runtime external instruction fetches and CLI installation steps."
       }
     }
   }

@@ -1,5 +1,5 @@
 // Confirms that the live OpenCloud MCP server still offers every tool the
-// skill and the OpenAI review cases name, and the opencloud-skill resource.
+// skill and the OpenAI review cases name, with explicit safety annotations.
 // Uses one anonymous session, which it deletes before exiting; no sign-in or
 // credentials are involved.
 import { readFile } from "node:fs/promises";
@@ -115,11 +115,6 @@ try {
     }
   }
 
-  const resources = await listAll("resources/list", "resources");
-  if (!resources.some((resource) => resource.name === "opencloud-skill")) {
-    failures.push("the server has no opencloud-skill resource");
-  }
-
   console.log(
     `${endpoint}: ${tools.size} tools; the skill names ${skillTools.length} and the review cases ${reviewTools.length}.`,
   );
@@ -138,5 +133,5 @@ if (failures.length > 0) {
   process.exit(1);
 }
 console.log(
-  "✔ Every tool the skill and review cases name is live and annotated, and so is opencloud-skill.",
+  "✔ Every tool the skill and review cases name is live and annotated.",
 );
