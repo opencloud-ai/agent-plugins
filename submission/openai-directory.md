@@ -39,9 +39,9 @@ the ZIP that `npm run package:openai` builds in `dist/`.
    plain text through the platform-admin well-known manager (origin `mcp`,
    name `openai-apps-challenge`); no release is needed.
 3. **Demo video.** A reviewer-accessible recording that walks through the
-   test cases in ChatGPT on desktop and mobile, and in Codex, where the skill
-   takes the CLI path. Enter its URL in **Review details**, or add
-   `review.demo_recording_url` to the manifest.
+   test cases in ChatGPT and/or Codex using the OpenCloud MCP tools. Enter its
+   URL in **Review details**, or add `review.demo_recording_url` to the
+   manifest.
 4. **Reviewer account.** Enter it only in the portal's **Review details**, as
    described in `test-cases.md`. It must work at once: password sign-in, no
    email link, code or second factor.

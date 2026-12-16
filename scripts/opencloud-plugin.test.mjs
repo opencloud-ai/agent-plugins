@@ -199,7 +199,6 @@ test("the skill names OpenCloud's current tools and keeps its safety rules", asy
   assert.doesNotMatch(description, /\b(ChatGPT|Codex|Claude|Cowork)\b/);
 
   for (const phrase of [
-    "`opencloud-skill`",
     "`connect_opencloud`",
     "`browserPreviewUrl`",
     "**Not live**",
@@ -207,6 +206,27 @@ test("the skill names OpenCloud's current tools and keeps its safety rules", asy
     "Never ask for, accept or reveal",
   ]) {
     assert.ok(skill.includes(phrase), `SKILL.md mentions ${phrase}`);
+  }
+
+  // The plugin must stay self-contained on the declared MCP connector and
+  // never fetch remote instructions or download external programs at run time.
+  const pluginReadme = await readFile(path.join(pluginRoot, "README.md"), "utf8");
+  for (const [label, content] of [
+    ["SKILL.md", skill],
+    ["README.md", pluginReadme],
+  ]) {
+    for (const forbidden of [
+      "https://opencloud.ai/SKILL.md",
+      "https://docs.opencloud.ai/install.sh",
+      "install.sh",
+      "opencloud-skill",
+      "curl ",
+    ]) {
+      assert.ok(
+        !content.includes(forbidden),
+        `${label} does not reference ${forbidden}`,
+      );
+    }
   }
 
   const tools = skillToolNames(skill);

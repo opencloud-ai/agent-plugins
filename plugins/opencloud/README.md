@@ -37,16 +37,9 @@ The guide is then also available as `/opencloud:build-apps`.
 - **`https://mcp.opencloud.ai`**, OpenCloud's hosted connector. You sign in
   on OpenCloud's own pages at `auth.opencloud.ai`, so the assistant never
   sees your password.
-- **OpenCloud's current instructions** at `https://opencloud.ai/SKILL.md` and
-  its documentation at `https://docs.opencloud.ai`, which the guide may ask
-  the assistant to read.
-- **The OpenCloud command-line tool**, in sessions with a terminal such as
-  Codex or Claude Code. OpenCloud's instructions have the assistant install
-  it with `https://docs.opencloud.ai/install.sh`, which downloads the release
-  from GitHub and checks it against its published checksum.
 
-The plugin has no hooks, scripts or programs of its own, and it sends
-nothing anywhere else.
+The plugin has no hooks, scripts, downloads, or external instruction URLs of
+its own, and it sends nothing anywhere else.
 
 ## Help and policies
 
