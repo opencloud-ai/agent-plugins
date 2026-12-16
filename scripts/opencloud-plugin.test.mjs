@@ -290,7 +290,7 @@ test("the plugin folder follows the directories' file rules", async () => {
   );
 });
 
-test("the OpenAI ZIP holds the Codex package without the Claude manifest", async () => {
+test("the OpenAI ZIP holds the Codex package without the .claude-plugin/ directory", async () => {
   const files = await openAiPackageFiles();
   for (const required of [
     ".codex-plugin/plugin.json",

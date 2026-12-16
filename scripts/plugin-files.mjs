@@ -22,7 +22,7 @@ const NON_TOOL_CODES = new Set([
   "plan_limit_reached",
 ]);
 
-// OpenAI reads the Codex manifest, so its ZIP leaves the Claude one out.
+// OpenAI reads the Codex manifest, so its ZIP leaves the .claude-plugin/ directory out.
 const OPENAI_EXCLUDED_ROOTS = new Set([".claude-plugin"]);
 
 const OPENAI_MCP_AUTH = {
@@ -132,9 +132,16 @@ export async function openAiPackageFiles() {
     .sort();
 }
 
-/** `git status` lines for uncommitted changes in the plugin folder. */
+/** `git status` lines for uncommitted changes affecting the OpenAI ZIP. */
 export function uncommittedPluginChanges() {
-  return git("status", "--porcelain", "--", pluginPath)
+  return git(
+    "status",
+    "--porcelain",
+    "--",
+    pluginPath,
+    "scripts/plugin-files.mjs",
+    "scripts/package-openai.mjs",
+  )
     .split("\n")
     .filter(Boolean);
 }

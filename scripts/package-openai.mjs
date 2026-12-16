@@ -1,7 +1,7 @@
 // Builds the ZIP for the OpenAI plugin directory (ChatGPT and Codex) from
-// plugins/opencloud. The archive root is the plugin root, without the Claude
-// manifest. Entries are sorted and carry a fixed timestamp, so the same
-// sources always give the same bytes.
+// plugins/opencloud. The archive root is the plugin root, without the
+// .claude-plugin/ directory (Claude manifest and icon). Entries are sorted and
+// carry a fixed timestamp, so the same sources always give the same bytes.
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -91,7 +91,7 @@ function zip(entries) {
 // Package only what is committed, so one commit always gives one ZIP.
 const changes = uncommittedPluginChanges();
 if (changes.length > 0) {
-  console.error("✘ Commit or discard these changes in plugins/opencloud first:");
+  console.error("✘ Commit or discard these plugin or packager changes first:");
   for (const change of changes) console.error(`  ${change}`);
   process.exit(1);
 }
