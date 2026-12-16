@@ -49,10 +49,11 @@ Without the plugin, people can still add `https://mcp.opencloud.ai` under
 .agents/plugins/marketplace.json    The same marketplace for ChatGPT and Codex
 plugins/opencloud/                  The plugin
   .claude-plugin/plugin.json        Claude manifest and directory listing fields
+  .claude-plugin/icon.png           Claude directory listing icon
   .codex-plugin/plugin.json         ChatGPT and Codex manifest, listing and review cases
   .mcp.json                         The hosted OpenCloud connector
   skills/build-apps/SKILL.md        Workflow and safety guide for the assistant
-  assets/icon.png                   Listing icon
+  assets/icon.png                   OpenAI / Codex listing icon
 scripts/                            Package tests, the live tool check and the OpenAI packager
 submission/                         Notes for the OpenAI and Claude directory submissions
 ```

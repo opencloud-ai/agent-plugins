@@ -1,6 +1,6 @@
 {
   "name": "opencloud",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Make, change and look after full-stack web apps for your team, right from ChatGPT or Codex. OpenCloud hosts them with a database, sign-in and storage, and keeps them running.",
   "author": {
     "name": "OpenCloud",
@@ -97,7 +97,7 @@
         "commerce_description": "The plugin doesn't sell anything or take payments."
       },
       "publication": {
-        "release_notes": "OpenCloud 1.2.2 updates the plugin icon to the canonical OpenCloud app mark (white ring-and-planet on a #2563EB blue tile) and aligns brandColor to #2563EB, keeping the 1.2.1 OAuth DCR configuration and curated 45-tool store skill unchanged."
+        "release_notes": "OpenCloud 1.2.3 moves OpenAI-only OAuth metadata injection into the OpenAI ZIP packager so the committed .mcp.json passes Anthropic's strict plugin directory validator while keeping the packaged OpenAI OAuth DCR config, canonical blue icon, and curated 45-tool store skill unchanged."
       }
     }
   }
