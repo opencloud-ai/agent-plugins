@@ -25,6 +25,46 @@ const NON_TOOL_CODES = new Set([
 // OpenAI reads the Codex manifest, so its ZIP leaves the Claude one out.
 const OPENAI_EXCLUDED_ROOTS = new Set([".claude-plugin"]);
 
+const OPENAI_MCP_AUTH = {
+  type: "oauth",
+  authorizationUrl: "https://auth.opencloud.ai/oauth/authorize",
+  tokenUrl: "https://auth.opencloud.ai/oauth/token",
+  registrationUrl: "https://auth.opencloud.ai/oauth/register",
+  client: {
+    mode: "dcr",
+  },
+  baseScopes: ["mcp:tools", "offline_access"],
+};
+
+/**
+ * Adds OpenAI's public-directory OAuth metadata to the committed `.mcp.json`
+ * when packaging the OpenAI ZIP. The committed `.mcp.json` omits `extensions`
+ * because Anthropic's plugin directory rejects non-standard fields on remote
+ * MCP server entries for non-Verified organizations.
+ */
+export function openAiMcpConfig(mcpConfig) {
+  const opencloud = mcpConfig.mcpServers?.opencloud;
+  if (!opencloud) {
+    throw new Error("plugins/opencloud/.mcp.json is missing mcpServers.opencloud");
+  }
+  return {
+    ...mcpConfig,
+    mcpServers: {
+      ...mcpConfig.mcpServers,
+      opencloud: {
+        ...opencloud,
+        extensions: {
+          ...opencloud.extensions,
+          "com.openai": {
+            ...opencloud.extensions?.["com.openai"],
+            auth: structuredClone(OPENAI_MCP_AUTH),
+          },
+        },
+      },
+    },
+  };
+}
+
 // https://developers.openai.com/plugins/deploy/submission-errors
 const OPENAI_CATEGORIES = new Set([
   "Productivity",

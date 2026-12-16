@@ -1,4 +1,4 @@
-# Claude plugin 1.2.2 submission
+# Claude plugin 1.2.3 submission
 
 Claude's directory lists a plugin and a connector separately. Submit both
 from the one Claude organisation that should own them long term: first the
@@ -29,7 +29,7 @@ same organisation submits both.
 2. On the **Source** step, enter:
    - **Repository:** `opencloud-ai/agent-plugins`
    - **Plugin path:** `plugins/opencloud`
-   - **Branch or tag:** the release tag, now `v1.2.2`. A tag keeps the
+   - **Branch or tag:** the release tag, now `v1.2.3`. A tag keeps the
      directory on tagged releases, the ones the platform's catalogs pin. If
      you track `main` instead, every merge that touches `plugins/opencloud`
      becomes a directory version, so it must raise `version` in both
@@ -91,7 +91,7 @@ plugin is with a reviewer.
 ## Listing values
 
 - **Name:** OpenCloud
-- **Version:** 1.2.2
+- **Version:** 1.2.3
 - **Plugin identifier:** `opencloud`
 - **Description:** Make, change and look after full-stack web apps for your
   team, right from Claude. OpenCloud hosts them with a database, sign-in and
@@ -111,12 +111,13 @@ plugin is with a reviewer.
 
 ## Release notes
 
-OpenCloud 1.2.2 updates the plugin icon to the canonical OpenCloud app mark
-(white ring-and-planet on a `#2563EB` tile), keeping the 1.2.1 OAuth DCR
-`.mcp.json` configuration, curated 45-tool OAuth-only store skill, browser
-OAuth sign-in/signup flow, OpenCloud CLI path in terminal sessions,
-exact-revision preview/verification/publishing and secret-handling rules, and
-enabled-by-default behavior unchanged.
+OpenCloud 1.2.3 removes OpenAI-only `extensions` metadata from the committed
+`.mcp.json` (moving it into the OpenAI ZIP packager) so the bundle passes
+Anthropic's plugin directory validator cleanly, and places the canonical blue
+OpenCloud listing icon at `.claude-plugin/icon.png`, keeping the curated
+45-tool OAuth-only store skill, browser OAuth sign-in/signup flow, OpenCloud
+CLI path in terminal sessions, exact-revision preview/verification/publishing
+and secret-handling rules, and enabled-by-default behavior unchanged.
 
 ## Checks before each submission
 

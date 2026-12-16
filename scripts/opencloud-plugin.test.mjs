@@ -5,6 +5,7 @@ import test from "node:test";
 
 import {
   openAiListingProblems,
+  openAiMcpConfig,
   openAiPackageFiles,
   pluginRoot,
   readJson,
@@ -104,14 +105,22 @@ test("the manifests carry the fields the directory listings read", async () => {
     assert.match(url.hostname, /(^|\.)opencloud\.ai$/, value);
   }
 
-  for (const icon of [claude.icon, codex.interface.composerIcon, codex.interface.logo]) {
+  assert.equal(claude.icon, "./.claude-plugin/icon.png");
+  for (const icon of [codex.interface.composerIcon, codex.interface.logo]) {
     assert.equal(icon, "./assets/icon.png");
   }
-  const bytes = await readFile(path.join(pluginRoot, "assets", "icon.png"));
+  const [claudeIconBytes, assetsIconBytes] = await Promise.all([
+    readFile(path.join(pluginRoot, ".claude-plugin", "icon.png")),
+    readFile(path.join(pluginRoot, "assets", "icon.png")),
+  ]);
   assert.deepEqual(
-    [...bytes.subarray(0, 8)],
+    [...assetsIconBytes.subarray(0, 8)],
     [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
     "the icon is a PNG",
+  );
+  assert.ok(
+    claudeIconBytes.equals(assetsIconBytes),
+    ".claude-plugin/icon.png matches assets/icon.png",
   );
 });
 
@@ -133,7 +142,19 @@ test("the Codex manifest passes OpenAI's directory submission checks", async () 
 test("the connector is the canonical OpenCloud MCP host", async () => {
   // Clients merge a plugin and a connector only when their URLs match, and the
   // setup guide tells people to add this exact URL, not the /mcp alias.
-  assert.deepEqual(await readJson("plugins/opencloud/.mcp.json"), {
+  // The committed .mcp.json keeps only Claude-allowed remote MCP fields so
+  // Anthropic's plugin directory validator accepts it cleanly.
+  const committedMcp = await readJson("plugins/opencloud/.mcp.json");
+  assert.deepEqual(committedMcp, {
+    mcpServers: {
+      opencloud: {
+        type: "http",
+        url: endpoint,
+      },
+    },
+  });
+  // OpenAI's public directory ZIP adds explicit OAuth DCR metadata at build time.
+  assert.deepEqual(openAiMcpConfig(committedMcp), {
     mcpServers: {
       opencloud: {
         type: "http",
@@ -155,6 +176,11 @@ test("the connector is the canonical OpenCloud MCP host", async () => {
       },
     },
   });
+  assert.equal(
+    "extensions" in committedMcp.mcpServers.opencloud,
+    false,
+    "openAiMcpConfig does not mutate the committed config",
+  );
   const skillAgent = await readFile(
     path.join(path.dirname(skillPath), "agents", "openai.yaml"),
     "utf8",

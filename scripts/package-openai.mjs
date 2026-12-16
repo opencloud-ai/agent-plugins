@@ -9,6 +9,7 @@ import { deflateRawSync } from "node:zlib";
 
 import {
   openAiListingProblems,
+  openAiMcpConfig,
   openAiPackageFiles,
   uncommittedPluginChanges,
   pluginRoot,
@@ -104,10 +105,19 @@ if (problems.length > 0) {
 
 const files = await openAiPackageFiles();
 const entries = await Promise.all(
-  files.map(async (name) => ({
-    name,
-    data: await readFile(path.join(pluginRoot, name)),
-  })),
+  files.map(async (name) => {
+    if (name === ".mcp.json") {
+      const mcp = openAiMcpConfig(await readJson("plugins/opencloud/.mcp.json"));
+      return {
+        name,
+        data: Buffer.from(`${JSON.stringify(mcp, null, 2)}\n`, "utf8"),
+      };
+    }
+    return {
+      name,
+      data: await readFile(path.join(pluginRoot, name)),
+    };
+  }),
 );
 const archive = zip(entries);
 const output = path.join(

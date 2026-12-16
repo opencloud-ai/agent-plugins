@@ -1,7 +1,7 @@
 {
   "name": "opencloud",
   "displayName": "OpenCloud",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Make, change and look after full-stack web apps for your team, right from Claude. OpenCloud hosts them with a database, sign-in and storage, and keeps them running.",
   "author": {
     "name": "OpenCloud",
@@ -18,7 +18,7 @@
     "mcp",
     "opencloud"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.opencloud.ai/getting-started/mcp",
   "supportUrl": "https://opencloud.ai/support",
   "privacyPolicyUrl": "https://opencloud.ai/privacy",
