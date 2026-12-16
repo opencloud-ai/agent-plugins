@@ -28,9 +28,9 @@ On Claude Code 2.1.275 or later, one command in a session does both:
 `/plugin install opencloud --marketplace opencloud-ai/agent-plugins`.
 
 Start a new session or run `/reload-plugins`. The skill runs by itself for
-matching requests and is also available as `/opencloud:build-apps`. Sessions
-with a terminal follow OpenCloud's CLI path; the connector is for sessions
-without one, and its sign-in is under `/mcp`.
+matching requests and is also available as `/opencloud:build-apps`. Every
+Claude Code session uses the plugin's hosted OpenCloud connector directly;
+manage sign-in under `/mcp`.
 
 ## Claude on the web, desktop and mobile
 
@@ -71,7 +71,7 @@ plugin directory and the listing limits of OpenAI's. `npm run validate` runs
 Claude Code's strict validator on the plugin and the marketplace.
 `npm run check:live` opens an anonymous MCP session on
 `https://mcp.opencloud.ai` and confirms that every tool the skill and the
-review cases name, and the `opencloud-skill` resource, still exist. CI runs
+review cases name still exists with explicit safety annotations. CI runs
 all three on pull requests and once a week.
 
 To try a local copy before you push:

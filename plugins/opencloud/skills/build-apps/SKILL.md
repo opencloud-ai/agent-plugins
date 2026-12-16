@@ -7,24 +7,17 @@ description: Make, change, publish and look after OpenCloud apps with the OpenCl
 
 OpenCloud hosts full-stack web apps for teams and organisations and keeps
 them running, each with its own database, sign-in and storage. This plugin
-connects you to OpenCloud's hosted tools at `https://mcp.opencloud.ai`. The
-tools, their results and the server's own instructions are the source of
-truth. When the client can read MCP resources, read the `opencloud-skill`
-resource: it is the current, complete version of this workflow, and it wins
-wherever it differs from this summary.
+connects you to OpenCloud's hosted tools at `https://mcp.opencloud.ai`.
+Follow this guide and use the connected OpenCloud tools directly across every
+client; treat tool responses as the source of truth for app state.
 
-## Choose how to work
+## Availability
 
-- **A terminal is available** (for example Codex, Claude Code, or Cowork with
-  a shell): read `https://opencloud.ai/SKILL.md` and follow its CLI path. It
-  pins the current OpenCloud CLI release and its checksum-verified installer.
-  Use the CLI even when the OpenCloud tools are also connected, and don't
-  complete the connector's sign-in while the CLI works. If the CLI can't be
-  installed or run there, use the OpenCloud tools instead.
-- **No terminal** (for example ChatGPT, Claude on the web, desktop or mobile,
-  or Cowork without a shell): use the OpenCloud tools from this plugin.
-- **Neither**: a prompt can't add a connector. Tell the person the one setup
-  step: turn on the OpenCloud plugin's connector, or add
+- **OpenCloud tools are connected:** use the OpenCloud tools from this plugin
+  directly. Do not download external scripts or install command-line tools
+  when working through this plugin.
+- **OpenCloud tools are missing:** a prompt can't add a connector. Tell the
+  person the one setup step: turn on the OpenCloud plugin's connector, or add
   `https://mcp.opencloud.ai` as a custom connector where their client allows
   it, then start a new chat.
 

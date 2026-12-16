@@ -1,4 +1,4 @@
-# Claude plugin 1.2.3 submission
+# Claude plugin 1.2.4 submission
 
 Claude's directory lists a plugin and a connector separately. Submit both
 from the one Claude organisation that should own them long term: first the
@@ -29,7 +29,7 @@ same organisation submits both.
 2. On the **Source** step, enter:
    - **Repository:** `opencloud-ai/agent-plugins`
    - **Plugin path:** `plugins/opencloud`
-   - **Branch or tag:** the release tag, now `v1.2.3`. A tag keeps the
+   - **Branch or tag:** the release tag, now `v1.2.4`. A tag keeps the
      directory on tagged releases, the ones the platform's catalogs pin. If
      you track `main` instead, every merge that touches `plugins/opencloud`
      becomes a directory version, so it must raise `version` in both
@@ -55,12 +55,9 @@ same organisation submits both.
    - **Reads or stores personal data:** it reads and changes OpenCloud
      account and app data through the OpenCloud connector. The plugin itself
      stores nothing.
-   - **Sends data to services other than its declared connectors:** the
-     skill may have the assistant read `https://opencloud.ai/SKILL.md` and
-     the documentation at `https://docs.opencloud.ai`. In sessions with a
-     terminal, it has the assistant install the OpenCloud CLI from
-     `https://docs.opencloud.ai/install.sh`, which downloads the release from
-     GitHub, and the CLI then calls OpenCloud's API directly.
+   - **Sends data to services other than its declared connectors:** no. The
+     plugin is self-contained and communicates only through the declared
+     OpenCloud connector (`https://mcp.opencloud.ai`).
    - **How long it keeps data:** the plugin keeps none. OpenCloud keeps
      account and app data as its privacy policy describes.
    - **Intended for people under 18:** no. OpenCloud's terms require users to
@@ -91,7 +88,7 @@ plugin is with a reviewer.
 ## Listing values
 
 - **Name:** OpenCloud
-- **Version:** 1.2.3
+- **Version:** 1.2.4
 - **Plugin identifier:** `opencloud`
 - **Description:** Make, change and look after full-stack web apps for your
   team, right from Claude. OpenCloud hosts them with a database, sign-in and
@@ -111,13 +108,13 @@ plugin is with a reviewer.
 
 ## Release notes
 
-OpenCloud 1.2.3 removes OpenAI-only `extensions` metadata from the committed
-`.mcp.json` (moving it into the OpenAI ZIP packager) so the bundle passes
-Anthropic's plugin directory validator cleanly, and places the canonical blue
-OpenCloud listing icon at `.claude-plugin/icon.png`, keeping the curated
-45-tool OAuth-only store skill, browser OAuth sign-in/signup flow, OpenCloud
-CLI path in terminal sessions, exact-revision preview/verification/publishing
-and secret-handling rules, and enabled-by-default behavior unchanged.
+OpenCloud 1.2.4 makes the plugin skill fully self-contained on the declared
+OpenCloud MCP connector (`https://mcp.opencloud.ai`) across every client,
+removing runtime external instruction fetches (`SKILL.md` / `opencloud-skill`)
+and CLI installer steps so Anthropic's directory security scan passes cleanly,
+while keeping the Claude-strict `.mcp.json`, `.claude-plugin/icon.png`,
+curated 45-tool OAuth-only store workflow, exact-revision preview/verification/
+publishing and secret-handling rules, and enabled-by-default behavior.
 
 ## Checks before each submission
 
@@ -136,9 +133,8 @@ and secret-handling rules, and enabled-by-default behavior unchanged.
    `build-apps` skill and the `opencloud` MCP server.
 5. Run the positive and negative review cases from
    `plugins/opencloud/.codex-plugin/plugin.json`, with the reviewer account
-   described in `submission/test-cases.md`, where the skill uses the
-   connector: Claude chat, or Cowork without a shell. In Claude Code the
-   skill takes the CLI path instead, so check that path separately.
+   described in `submission/test-cases.md`. Every client surface uses the
+   declared OpenCloud MCP connector directly.
 
 The plugin form has no reviewer-account field. The reviewer account goes
 only in the connector's **Test & launch** step; if the plugin's reviewer asks

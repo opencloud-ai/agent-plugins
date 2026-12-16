@@ -52,11 +52,9 @@ original state:
 
 ## Before submitting
 
-Run every case with the reviewer account in ChatGPT, on the web, on desktop
-and on mobile, and in Codex. In Codex and other sessions with a terminal, the
-skill takes the OpenCloud CLI path, so expect CLI commands there instead of
-the listed tools. To see P2's migration on each of them, reset the fixture
-between them; otherwise expect P2's repeat branch after the first. Record the
-demo video from those runs, then reset the fixture. Record only pass or fail
-evidence; never commit credentials, screenshots of secrets or response bodies
-containing user data.
+Run every case with the reviewer account in ChatGPT (web, desktop, and mobile)
+and in Codex. Every surface uses the hosted OpenCloud MCP tools directly. To
+see P2's migration on each of them, reset the fixture between them; otherwise
+expect P2's repeat branch after the first. Record the demo video from those
+runs, then reset the fixture. Record only pass or fail evidence; never commit
+credentials, screenshots of secrets or response bodies containing user data.
