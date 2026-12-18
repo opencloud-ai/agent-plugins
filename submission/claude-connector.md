@@ -61,7 +61,7 @@ once published.
 - **Support:** `https://opencloud.ai/support`
 - **Slug:** `opencloud`. If it's taken, use `opencloud-ai`; the slug can't
   change once published.
-- **Icon:** upload `plugins/opencloud/assets/icon.png` (1024 × 1024 PNG)
+- **Icon:** `https://opencloud.ai/brand/app-icon.png` (or upload `plugins/opencloud/.claude-plugin/icon.png`, 1024 × 1024 PNG)
 
 ## Primary use cases
 

@@ -8,9 +8,12 @@ import path from "node:path";
 import { deflateRawSync } from "node:zlib";
 
 import {
+  OPENAI_ICON_ENTRY,
+  openAiCodexManifest,
   openAiListingProblems,
   openAiMcpConfig,
   openAiPackageFiles,
+  pluginIconPath,
   uncommittedPluginChanges,
   pluginRoot,
   readJson,
@@ -96,7 +99,9 @@ if (changes.length > 0) {
   process.exit(1);
 }
 
-const manifest = await readJson("plugins/opencloud/.codex-plugin/plugin.json");
+const manifest = openAiCodexManifest(
+  await readJson("plugins/opencloud/.codex-plugin/plugin.json"),
+);
 const problems = await openAiListingProblems(manifest);
 if (problems.length > 0) {
   for (const problem of problems) console.error(`✘ ${problem}`);
@@ -106,11 +111,23 @@ if (problems.length > 0) {
 const files = await openAiPackageFiles();
 const entries = await Promise.all(
   files.map(async (name) => {
+    if (name === ".codex-plugin/plugin.json") {
+      return {
+        name,
+        data: Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`, "utf8"),
+      };
+    }
     if (name === ".mcp.json") {
       const mcp = openAiMcpConfig(await readJson("plugins/opencloud/.mcp.json"));
       return {
         name,
         data: Buffer.from(`${JSON.stringify(mcp, null, 2)}\n`, "utf8"),
+      };
+    }
+    if (name === OPENAI_ICON_ENTRY) {
+      return {
+        name,
+        data: await readFile(pluginIconPath),
       };
     }
     return {

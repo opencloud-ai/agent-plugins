@@ -1,4 +1,4 @@
-# Claude plugin 1.2.4 submission
+# Claude plugin 1.2.5 submission
 
 Claude's directory lists a plugin and a connector separately. Submit both
 from the one Claude organisation that should own them long term: first the
@@ -29,7 +29,7 @@ same organisation submits both.
 2. On the **Source** step, enter:
    - **Repository:** `opencloud-ai/agent-plugins`
    - **Plugin path:** `plugins/opencloud`
-   - **Branch or tag:** the release tag, now `v1.2.4`. A tag keeps the
+   - **Branch or tag:** the release tag, now `v1.2.5`. A tag keeps the
      directory on tagged releases, the ones the platform's catalogs pin. If
      you track `main` instead, every merge that touches `plugins/opencloud`
      becomes a directory version, so it must raise `version` in both
@@ -88,7 +88,7 @@ plugin is with a reviewer.
 ## Listing values
 
 - **Name:** OpenCloud
-- **Version:** 1.2.4
+- **Version:** 1.2.5
 - **Plugin identifier:** `opencloud`
 - **Description:** Make, change and look after full-stack web apps for your
   team, right from Claude. OpenCloud hosts them with a database, sign-in and
@@ -108,13 +108,13 @@ plugin is with a reviewer.
 
 ## Release notes
 
-OpenCloud 1.2.4 makes the plugin skill fully self-contained on the declared
-OpenCloud MCP connector (`https://mcp.opencloud.ai`) across every client,
-removing runtime external instruction fetches (`SKILL.md` / `opencloud-skill`)
-and CLI installer steps so Anthropic's directory security scan passes cleanly,
-while keeping the Claude-strict `.mcp.json`, `.claude-plugin/icon.png`,
-curated 45-tool OAuth-only store workflow, exact-revision preview/verification/
-publishing and secret-handling rules, and enabled-by-default behavior.
+OpenCloud 1.2.5 keeps only the single canonical icon at `.claude-plugin/icon.png`
+inside `plugins/opencloud/` (removing the duplicate `assets/icon.png` and moving
+OpenAI `composerIcon`/`logo` packaging into `scripts/package-openai.mjs`) so
+Anthropic's automated directory policy accepts the single icon cleanly, while
+keeping the self-contained 45-tool MCP workflow, Claude-strict `.mcp.json`,
+exact-revision preview/verification/publishing and secret-handling rules, and
+enabled-by-default behavior unchanged.
 
 ## Checks before each submission
 

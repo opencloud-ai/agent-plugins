@@ -4,9 +4,11 @@ import path from "node:path";
 import test from "node:test";
 
 import {
+  openAiCodexManifest,
   openAiListingProblems,
   openAiMcpConfig,
   openAiPackageFiles,
+  pluginIconPath,
   pluginRoot,
   readJson,
   repositoryRoot,
@@ -106,26 +108,32 @@ test("the manifests carry the fields the directory listings read", async () => {
   }
 
   assert.equal(claude.icon, "./.claude-plugin/icon.png");
-  for (const icon of [codex.interface.composerIcon, codex.interface.logo]) {
-    assert.equal(icon, "./assets/icon.png");
-  }
-  const [claudeIconBytes, assetsIconBytes] = await Promise.all([
-    readFile(path.join(pluginRoot, ".claude-plugin", "icon.png")),
-    readFile(path.join(pluginRoot, "assets", "icon.png")),
-  ]);
+  assert.equal(
+    codex.interface.composerIcon,
+    undefined,
+    "committed Codex manifest omits image paths so only .claude-plugin/plugin.json names the icon",
+  );
+  assert.equal(codex.interface.logo, undefined);
+  const packagedCodex = openAiCodexManifest(codex);
+  assert.equal(packagedCodex.interface.composerIcon, "./assets/icon.png");
+  assert.equal(packagedCodex.interface.logo, "./assets/icon.png");
+  assert.equal(
+    codex.interface.composerIcon,
+    undefined,
+    "openAiCodexManifest does not mutate the committed manifest",
+  );
+  const iconBytes = await readFile(pluginIconPath);
   assert.deepEqual(
-    [...assetsIconBytes.subarray(0, 8)],
+    [...iconBytes.subarray(0, 8)],
     [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
     "the icon is a PNG",
-  );
-  assert.ok(
-    claudeIconBytes.equals(assetsIconBytes),
-    ".claude-plugin/icon.png matches assets/icon.png",
   );
 });
 
 test("the Codex manifest passes OpenAI's directory submission checks", async () => {
-  const manifest = await readJson("plugins/opencloud/.codex-plugin/plugin.json");
+  const manifest = openAiCodexManifest(
+    await readJson("plugins/opencloud/.codex-plugin/plugin.json"),
+  );
   assert.deepEqual(await openAiListingProblems(manifest), []);
 
   const listing = [
@@ -301,6 +309,32 @@ test("the plugin folder follows the directories' file rules", async () => {
     }
     assert.ok(stats.size < 5 * 1024 * 1024, `${relative} is under 5 MiB`);
   }
+
+  // Anthropic's directory policy allows only the single icon image in a new
+  // plugin and rejects other files that name an image path.
+  const imageOrFontFiles = [];
+  for (const file of files) {
+    const relative = path.relative(pluginRoot, file).split(path.sep).join("/");
+    const stats = await lstat(file);
+    if (!stats.isFile()) continue;
+    if (/\.(?:png|jpe?g|webp|svg|gif|ico|woff2?|ttf|otf)$/i.test(relative)) {
+      imageOrFontFiles.push(relative);
+      continue;
+    }
+    if (relative !== ".claude-plugin/plugin.json") {
+      const text = await readFile(file, "utf8");
+      assert.doesNotMatch(
+        text,
+        /\b[\w./-]+\.(?:png|jpe?g|webp|svg|gif)\b/i,
+        `${relative} does not name any image file`,
+      );
+    }
+  }
+  assert.deepEqual(
+    imageOrFontFiles,
+    [".claude-plugin/icon.png"],
+    "only .claude-plugin/icon.png ships as an image/font inside plugins/opencloud/",
+  );
 
   // claude.ai and Cowork refuse a plugin with a top-level bin/ directory, and
   // OpenAI's directory refuses hooks and app references.
