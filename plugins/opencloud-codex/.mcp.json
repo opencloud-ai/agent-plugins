@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "opencloud": {
+      "type": "http",
+      "url": "https://mcp.opencloud.ai",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://auth.opencloud.ai/oauth/authorize",
+            "tokenUrl": "https://auth.opencloud.ai/oauth/token",
+            "registrationUrl": "https://auth.opencloud.ai/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "mcp:tools",
+              "offline_access"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

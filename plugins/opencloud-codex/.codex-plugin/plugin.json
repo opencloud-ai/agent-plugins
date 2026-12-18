@@ -1,6 +1,6 @@
 {
   "name": "opencloud",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "description": "Make, change and look after full-stack web apps for your team, right from ChatGPT or Codex. OpenCloud hosts them with a database, sign-in and storage, and keeps them running.",
   "author": {
     "name": "OpenCloud",
@@ -38,7 +38,9 @@
       "Add a feature to my OpenCloud app and verify it.",
       "Check my OpenCloud app's health and recent deployments."
     ],
-    "brandColor": "#2563EB"
+    "brandColor": "#2563EB",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
   },
   "extensions": {
     "com.openai": {
@@ -95,7 +97,7 @@
         "commerce_description": "The plugin doesn't sell anything or take payments."
       },
       "publication": {
-        "release_notes": "OpenCloud 1.2.5 streamlines the repository package layout for multi-directory distribution while keeping the packaged OpenAI bundle, OAuth DCR configuration, and self-contained 45-tool MCP workflow unchanged."
+        "release_notes": "OpenCloud 1.2.6 separates the Claude and OpenAI/Codex plugin directories in the repository and tidies README/skill wording for directory compliance, while keeping the packaged OpenAI bundle layout, OAuth DCR configuration, canonical blue icon, and self-contained 45-tool MCP workflow unchanged."
       }
     }
   }

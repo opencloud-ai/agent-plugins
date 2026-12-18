@@ -3,8 +3,9 @@
 The OpenCloud plugin for ChatGPT, Codex, Claude Code, Cowork and Claude chat.
 It bundles OpenCloud's hosted connector, `https://mcp.opencloud.ai`, with a
 skill that guides the assistant through OpenCloud's build, preview and publish
-steps. The plugin itself is in [`plugins/opencloud`](plugins/opencloud); its
-README is what people see when they browse the plugin.
+steps. The Claude plugin bundle lives in [`plugins/opencloud`](plugins/opencloud)
+and the ChatGPT/Codex bundle lives in [`plugins/opencloud-codex`](plugins/opencloud-codex);
+their shared README is what people see when they browse the plugin.
 
 ## Install in ChatGPT and Codex
 
@@ -47,12 +48,17 @@ Without the plugin, people can still add `https://mcp.opencloud.ai` under
 ```text
 .claude-plugin/marketplace.json     The "opencloud-platform" marketplace for Claude
 .agents/plugins/marketplace.json    The same marketplace for ChatGPT and Codex
-plugins/opencloud/                  The plugin
+plugins/opencloud/                  The Claude plugin bundle
   .claude-plugin/plugin.json        Claude manifest and directory listing fields
-  .claude-plugin/icon.png           Canonical listing icon (copied to assets/icon.png in the OpenAI ZIP)
-  .codex-plugin/plugin.json         ChatGPT and Codex manifest, listing and review cases
-  .mcp.json                         The hosted OpenCloud connector
+  .claude-plugin/icon.png           Canonical listing icon
+  .mcp.json                         The hosted OpenCloud connector (Claude-strict)
   skills/build-apps/SKILL.md        Workflow and safety guide for the assistant
+plugins/opencloud-codex/            The ChatGPT and Codex plugin bundle
+  .codex-plugin/plugin.json         ChatGPT and Codex manifest, listing and review cases
+  .mcp.json                         The hosted OpenCloud connector with OpenAI OAuth DCR metadata
+  assets/icon.png                   Listing icon (byte-identical to .claude-plugin/icon.png)
+  skills/build-apps/SKILL.md        Shared workflow and safety guide (byte-identical)
+  skills/build-apps/agents/         Codex skill interface and MCP dependency metadata
 scripts/                            Package tests, the live tool check and the OpenAI packager
 submission/                         Notes for the OpenAI and Claude directory submissions
 ```
@@ -83,8 +89,9 @@ claude plugin install opencloud@opencloud-platform
 ## Release
 
 1. Raise `version` in both `plugins/opencloud/.claude-plugin/plugin.json` and
-   `plugins/opencloud/.codex-plugin/plugin.json`. Claude Code installs a new
-   copy only when it changes.
+   `plugins/opencloud-codex/.codex-plugin/plugin.json` (and keep shared
+   `SKILL.md`, `README.md`, `LICENSE`, and icon bytes in sync). Claude Code
+   installs a new copy only when `version` changes.
 2. Merge to `main`, then tag the merge commit `vX.Y.Z`.
 3. Point the platform repository's plugin catalogs at the new tag and commit.
 4. For OpenAI's plugin directory, run `npm run package:openai` and upload

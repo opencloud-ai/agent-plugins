@@ -1,7 +1,7 @@
 # OpenCloud plugin review test cases
 
 The five positive and three negative review cases live in
-`plugins/opencloud/.codex-plugin/plugin.json` under
+`plugins/opencloud-codex/.codex-plugin/plugin.json` under
 `extensions.com.openai.review.test_cases`, so they upload with the ZIP. The
 OpenAI portal imports them read-only. Use the same cases for the Claude
 directory reviews. This file describes the account and fixture that the cases

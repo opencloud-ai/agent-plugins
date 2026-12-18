@@ -1,4 +1,4 @@
-# Claude plugin 1.2.5 submission
+# Claude plugin 1.2.6 submission
 
 Claude's directory lists a plugin and a connector separately. Submit both
 from the one Claude organisation that should own them long term: first the
@@ -29,7 +29,7 @@ same organisation submits both.
 2. On the **Source** step, enter:
    - **Repository:** `opencloud-ai/agent-plugins`
    - **Plugin path:** `plugins/opencloud`
-   - **Branch or tag:** the release tag, now `v1.2.5`. A tag keeps the
+   - **Branch or tag:** the release tag, now `v1.2.6`. A tag keeps the
      directory on tagged releases, the ones the platform's catalogs pin. If
      you track `main` instead, every merge that touches `plugins/opencloud`
      becomes a directory version, so it must raise `version` in both
@@ -40,7 +40,7 @@ same organisation submits both.
    - **Name is taken** blocks the submission. Fall back to `opencloud-ai`, as
      Sprout became `sprout-is`. A rename is a release: change `name`, add a
      `renames` entry to `.claude-plugin/marketplace.json` so existing
-     installs move, raise `version`, and update the tests, both READMEs and
+     installs move, raise `version`, and update the tests, root README and
      the platform docs that name `opencloud@opencloud-platform`.
    - **Name matches a known brand**, **Name may be confused with an existing
      listing** or **Publisher name may be confused with another** is a
@@ -88,7 +88,7 @@ plugin is with a reviewer.
 ## Listing values
 
 - **Name:** OpenCloud
-- **Version:** 1.2.5
+- **Version:** 1.2.6
 - **Plugin identifier:** `opencloud`
 - **Description:** Make, change and look after full-stack web apps for your
   team, right from Claude. OpenCloud hosts them with a database, sign-in and
@@ -108,11 +108,11 @@ plugin is with a reviewer.
 
 ## Release notes
 
-OpenCloud 1.2.5 keeps only the single canonical icon at `.claude-plugin/icon.png`
-inside `plugins/opencloud/` (removing the duplicate `assets/icon.png` and moving
-OpenAI `composerIcon`/`logo` packaging into `scripts/package-openai.mjs`) so
-Anthropic's automated directory policy accepts the single icon cleanly, while
-keeping the self-contained 45-tool MCP workflow, Claude-strict `.mcp.json`,
+OpenCloud 1.2.6 separates the Claude (`plugins/opencloud`) and OpenAI/Codex
+(`plugins/opencloud-codex`) plugin directories so Anthropic's directory receives
+a clean Claude-only bundle free of `.codex-plugin/`, `agents/`, install
+commands, and policy-flagged wording, while keeping the self-contained 45-tool
+MCP workflow, Claude-strict `.mcp.json`, `.claude-plugin/icon.png`,
 exact-revision preview/verification/publishing and secret-handling rules, and
 enabled-by-default behavior unchanged.
 
@@ -132,7 +132,7 @@ enabled-by-default behavior unchanged.
    `claude plugin details opencloud@opencloud-platform`. It should list the
    `build-apps` skill and the `opencloud` MCP server.
 5. Run the positive and negative review cases from
-   `plugins/opencloud/.codex-plugin/plugin.json`, with the reviewer account
+   `plugins/opencloud-codex/.codex-plugin/plugin.json`, with the reviewer account
    described in `submission/test-cases.md`. Every client surface uses the
    declared OpenCloud MCP connector directly.
 

@@ -95,7 +95,7 @@ try {
   );
   const skillTools = skillToolNames(await readFile(skillPath, "utf8"));
   const reviewTools = reviewToolNames(
-    await readJson("plugins/opencloud/.codex-plugin/plugin.json"),
+    await readJson("plugins/opencloud-codex/.codex-plugin/plugin.json"),
   );
   for (const [source, names] of [
     ["the skill", skillTools],

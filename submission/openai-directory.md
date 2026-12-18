@@ -6,15 +6,13 @@ the ZIP that `npm run package:openai` builds in `dist/`.
 
 ## What the ZIP carries
 
-- **Package:** every committed file in `plugins/opencloud` except the
-  `.claude-plugin/` directory, with `.claude-plugin/icon.png` copied into the
-  ZIP at `assets/icon.png` and `interface.composerIcon` / `interface.logo`
-  injected into the packaged `.codex-plugin/plugin.json`: the Codex manifest
-  `.codex-plugin/plugin.json`, `.mcp.json`, the `build-apps` skill and its
-  `agents/openai.yaml`, `assets/icon.png`, the README and the MIT License. The
-  accepted Sprout package carries only a Claude manifest; this one carries the
-  Codex manifest and `agents/openai.yaml` instead. The packager refuses to run
-  while `plugins/opencloud` or the packager scripts have uncommitted changes.
+- **Package:** every committed file in `plugins/opencloud-codex`: the Codex
+  manifest `.codex-plugin/plugin.json`, `.mcp.json`, the `build-apps` skill and
+  its `agents/openai.yaml`, `assets/icon.png`, the README and the MIT License.
+  The accepted Sprout package carries only a Claude manifest; this one carries
+  the Codex manifest and `agents/openai.yaml` instead. The packager refuses to
+  run while `plugins/opencloud`, `plugins/opencloud-codex`, or the packager
+  scripts have uncommitted changes.
 - **Listing:** display name, short and long description, category, starter
   prompts, brand color, icon, and the website, support, privacy and terms
   URLs.
@@ -23,13 +21,13 @@ the ZIP that `npm run package:openai` builds in `dist/`.
   `extensions.com.openai`. They import read-only; change them in the
   manifest and upload a new ZIP.
 - **MCP server:** `https://mcp.opencloud.ai`, the canonical curated OAuth-only
-  store endpoint. Committed `plugins/opencloud/.mcp.json` keeps only `type`
-  and `url` so Anthropic's directory validator accepts it cleanly;
-  `npm run package:openai` injects `extensions["com.openai"].auth` (`type: "oauth"`,
-  `client.mode: "dcr"`, `authorizationUrl`, `tokenUrl`, `registrationUrl`, and
-  `baseScopes: ["mcp:tools", "offline_access"]`) into the packaged `.mcp.json`
-  for OpenAI public directory uploads, matching discovery metadata at
-  `https://auth.opencloud.ai`.
+  store endpoint. `plugins/opencloud-codex/.mcp.json` explicitly declares
+  `extensions["com.openai"].auth` (`type: "oauth"`, `client.mode: "dcr"`,
+  `authorizationUrl`, `tokenUrl`, `registrationUrl`, and
+  `baseScopes: ["mcp:tools", "offline_access"]`) for OpenAI public directory
+  uploads, matching discovery metadata at `https://auth.opencloud.ai` (while
+  `plugins/opencloud/.mcp.json` keeps only `type` and `url` for Anthropic's
+  plugin directory).
 
 ## What the portal needs besides the ZIP
 

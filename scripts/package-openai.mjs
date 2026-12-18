@@ -1,25 +1,18 @@
 // Builds the ZIP for the OpenAI plugin directory (ChatGPT and Codex) from
-// plugins/opencloud. The archive root is the plugin root, omitting the
-// .claude-plugin/ directory while copying .claude-plugin/icon.png to
-// assets/icon.png and injecting OpenAI-specific manifest and MCP auth fields
-// at build time. Entries are sorted and carry a fixed timestamp, so the same
-// sources always give the same bytes.
+// plugins/opencloud-codex. Entries are sorted and carry a fixed timestamp,
+// so the same sources always give the same bytes.
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { deflateRawSync } from "node:zlib";
 
 import {
-  OPENAI_ICON_ENTRY,
-  openAiCodexManifest,
+  codexPluginRoot,
   openAiListingProblems,
-  openAiMcpConfig,
   openAiPackageFiles,
-  pluginIconPath,
-  uncommittedPluginChanges,
-  pluginRoot,
   readJson,
   repositoryRoot,
+  uncommittedPluginChanges,
 } from "./plugin-files.mjs";
 
 const crcTable = Array.from({ length: 256 }, (_, index) => {
@@ -101,8 +94,8 @@ if (changes.length > 0) {
   process.exit(1);
 }
 
-const manifest = openAiCodexManifest(
-  await readJson("plugins/opencloud/.codex-plugin/plugin.json"),
+const manifest = await readJson(
+  "plugins/opencloud-codex/.codex-plugin/plugin.json",
 );
 const problems = await openAiListingProblems(manifest);
 if (problems.length > 0) {
@@ -112,31 +105,10 @@ if (problems.length > 0) {
 
 const files = await openAiPackageFiles();
 const entries = await Promise.all(
-  files.map(async (name) => {
-    if (name === ".codex-plugin/plugin.json") {
-      return {
-        name,
-        data: Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`, "utf8"),
-      };
-    }
-    if (name === ".mcp.json") {
-      const mcp = openAiMcpConfig(await readJson("plugins/opencloud/.mcp.json"));
-      return {
-        name,
-        data: Buffer.from(`${JSON.stringify(mcp, null, 2)}\n`, "utf8"),
-      };
-    }
-    if (name === OPENAI_ICON_ENTRY) {
-      return {
-        name,
-        data: await readFile(pluginIconPath),
-      };
-    }
-    return {
-      name,
-      data: await readFile(path.join(pluginRoot, name)),
-    };
-  }),
+  files.map(async (name) => ({
+    name,
+    data: await readFile(path.join(codexPluginRoot, name)),
+  })),
 );
 const archive = zip(entries);
 const output = path.join(
