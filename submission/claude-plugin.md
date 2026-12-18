@@ -40,7 +40,7 @@ same organisation submits both.
    - **Name is taken** blocks the submission. Fall back to `opencloud-ai`, as
      Sprout became `sprout-is`. A rename is a release: change `name`, add a
      `renames` entry to `.claude-plugin/marketplace.json` so existing
-     installs move, raise `version`, and update the tests, both READMEs and
+     installs move, raise `version`, and update the tests, root README and
      the platform docs that name `opencloud@opencloud-platform`.
    - **Name matches a known brand**, **Name may be confused with an existing
      listing** or **Publisher name may be confused with another** is a

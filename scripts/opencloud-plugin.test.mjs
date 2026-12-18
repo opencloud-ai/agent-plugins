@@ -333,11 +333,12 @@ test("both plugin folders follow the directories' file and policy rules", async 
   );
 
   // Anthropic's automated directory policy rules on plugins/opencloud/:
-  // 1. Only the single icon file (.claude-plugin/icon.png) may be an image/font.
+  // 1. Exact 6-file pure Claude bundle; only .claude-plugin/icon.png is an image/font.
   // 2. No OpenAI/Codex manifests, agent folders, install commands, settings
-  //    filenames (such as .mcp.json), shell/download terms, CLI flags, env vars,
-  //    or non-plain links may appear inside plugins/opencloud/.
+  //    filenames (such as .mcp.json), shell/download/package-manager terms,
+  //    CLI flags, env vars, or non-plain links may appear inside plugins/opencloud/.
   const claudeFiles = await walkFiles(pluginRoot);
+  const claudeFilePaths = [];
   const imageOrFontFiles = [];
   for (const file of claudeFiles) {
     const relative = path
@@ -353,6 +354,7 @@ test("both plugin folders follow the directories' file and policy rules", async 
       `Claude bundle omits OpenAI-only path ${relative}`,
     );
     if (!stats.isFile()) continue;
+    claudeFilePaths.push(relative);
     if (/\.(?:png|jpe?g|webp|svg|gif|ico|woff2?|ttf|otf)$/i.test(relative)) {
       imageOrFontFiles.push(relative);
       continue;
@@ -374,10 +376,6 @@ test("both plugin folders follow the directories' file and policy rules", async 
         "opencloud-skill",
         "SKILL.md",
         "/plugin install",
-        "--marketplace",
-        "--allowedTools",
-        "curl ",
-        "npm ",
         "${",
         "&#",
         "<https://",
@@ -390,7 +388,22 @@ test("both plugin folders follow the directories' file and policy rules", async 
       }
       assert.doesNotMatch(
         text,
-        /\b(?:download|downloads|install|hooks|scripts)\b/i,
+        /\$[A-Z_][A-Z0-9_]*/,
+        `plugins/opencloud/${relative} does not contain shell variables`,
+      );
+      assert.doesNotMatch(
+        text,
+        /(?:^|[\s`(])--[a-z]/i,
+        `plugins/opencloud/${relative} does not contain CLI flags`,
+      );
+      assert.doesNotMatch(
+        text,
+        /\b(?:npm|npx|pnpm|yarn|bun|pip|brew|curl|wget)\b/i,
+        `plugins/opencloud/${relative} does not name package managers or downloaders`,
+      );
+      assert.doesNotMatch(
+        text,
+        /\b(?:download\w*|install\w*|hooks?|scripts?)\b/i,
         `plugins/opencloud/${relative} avoids directory-policy trigger words`,
       );
       if (relative !== ".claude-plugin/plugin.json") {
@@ -401,6 +414,18 @@ test("both plugin folders follow the directories' file and policy rules", async 
       }
     }
   }
+  assert.deepEqual(
+    claudeFilePaths.sort(),
+    [
+      ".claude-plugin/icon.png",
+      ".claude-plugin/plugin.json",
+      ".mcp.json",
+      "LICENSE",
+      "README.md",
+      "skills/build-apps/SKILL.md",
+    ],
+    "plugins/opencloud/ ships only the exact 6 Claude bundle files",
+  );
   assert.deepEqual(
     imageOrFontFiles,
     [".claude-plugin/icon.png"],

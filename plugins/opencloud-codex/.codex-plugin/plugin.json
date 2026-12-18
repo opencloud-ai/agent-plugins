@@ -97,7 +97,7 @@
         "commerce_description": "The plugin doesn't sell anything or take payments."
       },
       "publication": {
-        "release_notes": "OpenCloud 1.2.6 separates the Claude and OpenAI/Codex plugin directories in the repository so both directories receive clean native bundles, while keeping the packaged OpenAI bundle, OAuth DCR configuration, canonical blue icon, and self-contained 45-tool MCP workflow unchanged."
+        "release_notes": "OpenCloud 1.2.6 separates the Claude and OpenAI/Codex plugin directories in the repository and tidies README/skill wording for directory compliance, while keeping the packaged OpenAI bundle layout, OAuth DCR configuration, canonical blue icon, and self-contained 45-tool MCP workflow unchanged."
       }
     }
   }

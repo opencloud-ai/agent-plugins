@@ -3,8 +3,9 @@
 The OpenCloud plugin for ChatGPT, Codex, Claude Code, Cowork and Claude chat.
 It bundles OpenCloud's hosted connector, `https://mcp.opencloud.ai`, with a
 skill that guides the assistant through OpenCloud's build, preview and publish
-steps. The plugin itself is in [`plugins/opencloud`](plugins/opencloud); its
-README is what people see when they browse the plugin.
+steps. The Claude plugin bundle lives in [`plugins/opencloud`](plugins/opencloud)
+and the ChatGPT/Codex bundle lives in [`plugins/opencloud-codex`](plugins/opencloud-codex);
+their shared README is what people see when they browse the plugin.
 
 ## Install in ChatGPT and Codex
 
