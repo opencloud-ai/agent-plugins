@@ -8,6 +8,8 @@ export const repositoryRoot = path.resolve(
   "..",
 );
 export const pluginRoot = path.join(repositoryRoot, "plugins", "opencloud");
+export const pluginIconPath = path.join(pluginRoot, ".claude-plugin", "icon.png");
+export const OPENAI_ICON_ENTRY = "assets/icon.png";
 export const skillPath = path.join(
   pluginRoot,
   "skills",
@@ -35,6 +37,23 @@ const OPENAI_MCP_AUTH = {
   },
   baseScopes: ["mcp:tools", "offline_access"],
 };
+
+/**
+ * Adds OpenAI's icon paths (`./assets/icon.png`) to the committed Codex
+ * manifest when packaging the OpenAI ZIP. Committed `plugins/opencloud/` keeps
+ * only `.claude-plugin/icon.png` with no other file naming an image path so
+ * Anthropic's plugin directory automated review accepts a single icon cleanly.
+ */
+export function openAiCodexManifest(codexManifest) {
+  return {
+    ...codexManifest,
+    interface: {
+      ...codexManifest.interface,
+      composerIcon: `./${OPENAI_ICON_ENTRY}`,
+      logo: `./${OPENAI_ICON_ENTRY}`,
+    },
+  };
+}
 
 /**
  * Adds OpenAI's public-directory OAuth metadata to the committed `.mcp.json`
@@ -120,16 +139,17 @@ function git(...args) {
 const pluginPath = path.relative(repositoryRoot, pluginRoot).split(path.sep).join("/");
 
 /**
- * Plugin-root-relative paths of every committed file in the OpenAI ZIP,
- * sorted. Untracked files, such as editor or system files, never ship.
+ * Archive entry paths of every file in the OpenAI ZIP, sorted. Untracked
+ * files, such as editor or system files, never ship; `.claude-plugin/icon.png`
+ * is packaged into the ZIP as `assets/icon.png`.
  */
 export async function openAiPackageFiles() {
-  return git("ls-files", "-z", "--", pluginPath)
+  const committed = git("ls-files", "-z", "--", pluginPath)
     .split("\0")
     .filter(Boolean)
     .map((file) => file.slice(pluginPath.length + 1))
-    .filter((file) => !OPENAI_EXCLUDED_ROOTS.has(file.split("/")[0]))
-    .sort();
+    .filter((file) => !OPENAI_EXCLUDED_ROOTS.has(file.split("/")[0]));
+  return [...new Set([...committed, OPENAI_ICON_ENTRY])].sort();
 }
 
 /** `git status` lines for uncommitted changes affecting the OpenAI ZIP. */
@@ -251,7 +271,11 @@ export async function openAiListingProblems(manifest) {
       fail(`interface.${field} must be a ./assets/ PNG path`);
       continue;
     }
-    const bytes = await readFile(path.join(pluginRoot, ui[field]));
+    const sourcePath =
+      ui[field] === `./${OPENAI_ICON_ENTRY}`
+        ? pluginIconPath
+        : path.join(pluginRoot, ui[field]);
+    const bytes = await readFile(sourcePath);
     const size = pngDimensions(bytes);
     if (
       !size ||

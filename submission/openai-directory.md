@@ -7,12 +7,14 @@ the ZIP that `npm run package:openai` builds in `dist/`.
 ## What the ZIP carries
 
 - **Package:** every committed file in `plugins/opencloud` except the
-  `.claude-plugin/` directory (Claude manifest and icon): the Codex manifest
+  `.claude-plugin/` directory, with `.claude-plugin/icon.png` copied into the
+  ZIP at `assets/icon.png` and `interface.composerIcon` / `interface.logo`
+  injected into the packaged `.codex-plugin/plugin.json`: the Codex manifest
   `.codex-plugin/plugin.json`, `.mcp.json`, the `build-apps` skill and its
-  `agents/openai.yaml`, the icon, the README and the MIT License. The accepted
-  Sprout package carries only a Claude manifest; this one carries the Codex
-  manifest and `agents/openai.yaml` instead. The packager refuses to run while
-  `plugins/opencloud` or the packager scripts have uncommitted changes.
+  `agents/openai.yaml`, `assets/icon.png`, the README and the MIT License. The
+  accepted Sprout package carries only a Claude manifest; this one carries the
+  Codex manifest and `agents/openai.yaml` instead. The packager refuses to run
+  while `plugins/opencloud` or the packager scripts have uncommitted changes.
 - **Listing:** display name, short and long description, category, starter
   prompts, brand color, icon, and the website, support, privacy and terms
   URLs.
