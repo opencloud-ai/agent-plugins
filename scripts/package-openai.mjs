@@ -1,7 +1,9 @@
 // Builds the ZIP for the OpenAI plugin directory (ChatGPT and Codex) from
-// plugins/opencloud. The archive root is the plugin root, without the
-// .claude-plugin/ directory (Claude manifest and icon). Entries are sorted and
-// carry a fixed timestamp, so the same sources always give the same bytes.
+// plugins/opencloud. The archive root is the plugin root, omitting the
+// .claude-plugin/ directory while copying .claude-plugin/icon.png to
+// assets/icon.png and injecting OpenAI-specific manifest and MCP auth fields
+// at build time. Entries are sorted and carry a fixed timestamp, so the same
+// sources always give the same bytes.
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";

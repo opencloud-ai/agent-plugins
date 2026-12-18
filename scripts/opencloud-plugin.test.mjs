@@ -325,8 +325,8 @@ test("the plugin folder follows the directories' file rules", async () => {
       const text = await readFile(file, "utf8");
       assert.doesNotMatch(
         text,
-        /\b[\w./-]+\.(?:png|jpe?g|webp|svg|gif)\b/i,
-        `${relative} does not name any image file`,
+        /\b[\w./-]+\.(?:png|jpe?g|webp|svg|gif|ico|woff2?|ttf|otf)\b/i,
+        `${relative} does not name any image or font file`,
       );
     }
   }
