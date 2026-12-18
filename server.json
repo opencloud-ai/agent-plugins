@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.opencloud/opencloud",
+  "title": "OpenCloud",
+  "description": "Build, preview, verify, deploy, and operate full-stack web apps on OpenCloud.",
+  "version": "1.2.6",
+  "websiteUrl": "https://opencloud.ai",
+  "icons": [
+    {
+      "src": "https://opencloud.ai/brand/app-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/opencloud-ai/agent-plugins",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.opencloud.ai"
+    }
+  ]
+}

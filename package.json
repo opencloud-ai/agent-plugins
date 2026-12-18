@@ -1,7 +1,7 @@
 {
   "name": "opencloud-agent-plugins",
   "private": true,
-  "description": "The OpenCloud plugin for ChatGPT, Codex, Claude Code, Cowork and Claude chat.",
+  "description": "The OpenCloud plugin for ChatGPT, Codex, Claude Code, Cowork, Claude chat, Cursor, Gemini CLI, and MCP Registry clients.",
   "license": "MIT",
   "type": "module",
   "scripts": {

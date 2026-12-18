@@ -7,6 +7,10 @@ import {
   codexIconPath,
   codexPluginRoot,
   codexSkillPath,
+  cursorIconPath,
+  cursorPluginRoot,
+  cursorSkillPath,
+  geminiSkillPath,
   openAiListingProblems,
   openAiPackageFiles,
   pluginIconPath,
@@ -43,13 +47,21 @@ function frontMatter(markdown) {
 }
 
 test("the marketplaces list the one OpenCloud plugin for each client", async () => {
-  const [claudeMarketplace, codexMarketplace, claudeManifest, codexManifest] =
-    await Promise.all([
-      readJson(".claude-plugin/marketplace.json"),
-      readJson(".agents/plugins/marketplace.json"),
-      readJson("plugins/opencloud/.claude-plugin/plugin.json"),
-      readJson("plugins/opencloud-codex/.codex-plugin/plugin.json"),
-    ]);
+  const [
+    claudeMarketplace,
+    codexMarketplace,
+    cursorMarketplace,
+    claudeManifest,
+    codexManifest,
+    cursorManifest,
+  ] = await Promise.all([
+    readJson(".claude-plugin/marketplace.json"),
+    readJson(".agents/plugins/marketplace.json"),
+    readJson(".cursor-plugin/marketplace.json"),
+    readJson("plugins/opencloud/.claude-plugin/plugin.json"),
+    readJson("plugins/opencloud-codex/.codex-plugin/plugin.json"),
+    readJson("plugins/opencloud-cursor/.cursor-plugin/plugin.json"),
+  ]);
 
   assert.equal(claudeMarketplace.name, "opencloud-platform");
   assert.equal(claudeMarketplace.owner.name, "OpenCloud");
@@ -72,15 +84,27 @@ test("the marketplaces list the one OpenCloud plugin for each client", async () 
     installation: "AVAILABLE",
     authentication: "ON_INSTALL",
   });
+
+  assert.equal(cursorMarketplace.name, "opencloud-platform");
+  assert.equal(cursorMarketplace.owner.name, "OpenCloud");
+  assert.equal(cursorMarketplace.metadata.version, cursorManifest.version);
+  assert.equal(cursorMarketplace.plugins.length, 1);
+  assert.equal(cursorMarketplace.plugins[0].name, "opencloud");
+  assert.equal(cursorMarketplace.plugins[0].name, cursorManifest.name);
+  assert.equal(cursorMarketplace.plugins[0].source, "./plugins/opencloud-cursor");
+  assert.ok(cursorMarketplace.plugins[0].description.length > 0);
 });
 
 test("the manifests carry the fields the directory listings read", async () => {
-  const [claude, codex] = await Promise.all([
+  const [claude, codex, cursor, gemini, mcpRegistry] = await Promise.all([
     readJson("plugins/opencloud/.claude-plugin/plugin.json"),
     readJson("plugins/opencloud-codex/.codex-plugin/plugin.json"),
+    readJson("plugins/opencloud-cursor/.cursor-plugin/plugin.json"),
+    readJson("gemini-extension.json"),
+    readJson("server.json"),
   ]);
 
-  for (const manifest of [claude, codex]) {
+  for (const manifest of [claude, codex, cursor]) {
     assert.equal(manifest.name, "opencloud");
     assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
     assert.equal(manifest.license, "MIT");
@@ -88,12 +112,39 @@ test("the manifests carry the fields the directory listings read", async () => {
     assert.equal(manifest.author.name, "OpenCloud");
     assert.ok(manifest.description.length > 0);
   }
-  assert.equal(codex.version, claude.version, "both clients ship one release");
+  assert.equal(codex.version, claude.version, "Codex ships the same release");
+  assert.equal(cursor.version, claude.version, "Cursor ships the same release");
+  assert.equal(gemini.version, claude.version, "Gemini ships the same release");
+  assert.equal(
+    mcpRegistry.version,
+    claude.version,
+    "Official MCP Registry server.json ships the same release",
+  );
+  assert.equal(gemini.name, "opencloud");
+  assert.ok(gemini.description.length > 0);
+  assert.equal(
+    mcpRegistry.$schema,
+    "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  );
+  assert.equal(mcpRegistry.name, "ai.opencloud/opencloud");
+  assert.equal(mcpRegistry.title, "OpenCloud");
+  assert.deepEqual(mcpRegistry.repository, {
+    url: repository,
+    source: "github",
+  });
+  assert.ok(
+    mcpRegistry.description.length > 0 && mcpRegistry.description.length <= 100,
+    "server.json description is concise (<= 100 chars)",
+  );
   // Without these declarations OpenAI ignores the skill and .mcp.json, and the
   // upload would have no MCP server.
   assert.equal(codex.skills, "./skills/");
   assert.equal(codex.mcpServers, "./.mcp.json");
+  assert.equal(cursor.skills, "./skills");
+  assert.equal(cursor.mcpServers, "./mcp.json");
+  assert.equal(cursor.logo, "assets/icon.png");
   assert.equal(claude.displayName, "OpenCloud");
+  assert.equal(cursor.displayName, "OpenCloud");
   assert.equal(claude.defaultEnabled, undefined, "the plugin starts enabled");
 
   const urls = [
@@ -107,6 +158,9 @@ test("the manifests carry the fields the directory listings read", async () => {
     codex.interface.supportURL,
     codex.interface.privacyPolicyURL,
     codex.interface.termsOfServiceURL,
+    cursor.homepage,
+    mcpRegistry.websiteUrl,
+    mcpRegistry.icons[0].src,
   ];
   for (const value of urls) {
     const url = new URL(value);
@@ -118,9 +172,10 @@ test("the manifests carry the fields the directory listings read", async () => {
   assert.equal(codex.interface.composerIcon, "./assets/icon.png");
   assert.equal(codex.interface.logo, "./assets/icon.png");
 
-  const [claudeIconBytes, codexIconBytes] = await Promise.all([
+  const [claudeIconBytes, codexIconBytes, cursorIconBytes] = await Promise.all([
     readFile(pluginIconPath),
     readFile(codexIconPath),
+    readFile(cursorIconPath),
   ]);
   assert.deepEqual(
     [...claudeIconBytes.subarray(0, 8)],
@@ -130,6 +185,10 @@ test("the manifests carry the fields the directory listings read", async () => {
   assert.ok(
     claudeIconBytes.equals(codexIconBytes),
     "Claude and Codex bundles share the identical icon bytes",
+  );
+  assert.ok(
+    claudeIconBytes.equals(cursorIconBytes),
+    "Claude and Cursor bundles share the identical icon bytes",
   );
 });
 
@@ -190,24 +249,59 @@ test("the connectors point at the canonical OpenCloud MCP host", async () => {
     "utf8",
   );
   assert.match(skillAgent, new RegExp(`url: "${endpoint}"\\n`));
+
+  // Cursor, Gemini CLI, and Official MCP Registry all point at the same canonical URL.
+  assert.deepEqual(await readJson("plugins/opencloud-cursor/mcp.json"), {
+    mcpServers: {
+      opencloud: {
+        url: endpoint,
+      },
+    },
+  });
+  assert.deepEqual((await readJson("gemini-extension.json")).mcpServers, {
+    opencloud: {
+      httpUrl: endpoint,
+      oauth: {
+        enabled: true,
+      },
+    },
+  });
+  assert.deepEqual((await readJson("server.json")).remotes, [
+    {
+      type: "streamable-http",
+      url: endpoint,
+    },
+  ]);
 });
 
 test("the skill names OpenCloud's current tools and stays in sync across bundles", async () => {
-  const [skill, codexSkill] = await Promise.all([
+  const [skill, codexSkill, cursorSkill, geminiSkill] = await Promise.all([
     readFile(skillPath, "utf8"),
     readFile(codexSkillPath, "utf8"),
+    readFile(cursorSkillPath, "utf8"),
+    readFile(geminiSkillPath, "utf8"),
   ]);
   assert.equal(
     skill,
     codexSkill,
     "Claude and Codex bundles ship the exact same SKILL.md",
   );
+  assert.equal(
+    skill,
+    cursorSkill,
+    "Claude and Cursor bundles ship the exact same SKILL.md",
+  );
+  assert.equal(
+    skill,
+    geminiSkill,
+    "Claude and Gemini CLI extension ship the exact same SKILL.md",
+  );
 
   const { name, description } = frontMatter(skill);
   assert.equal(name, "build-apps");
   assert.ok(description.length > 0 && description.length <= 1024);
   // Keep client names out of the skill description every client shows.
-  assert.doesNotMatch(description, /\b(ChatGPT|Codex|Claude|Cowork)\b/);
+  assert.doesNotMatch(description, /\b(ChatGPT|Codex|Claude|Cowork|Cursor|Gemini)\b/);
 
   for (const phrase of [
     "`connect_opencloud`",
@@ -279,12 +373,13 @@ test("the skill names OpenCloud's current tools and stays in sync across bundles
   );
 });
 
-test("both plugin folders follow the directories' file and policy rules", async () => {
+test("all plugin folders follow the directories' file and policy rules", async () => {
   const rootLicense = await readFile(path.join(repositoryRoot, "LICENSE"), "utf8");
 
   for (const [label, root] of [
     ["Claude", pluginRoot],
     ["Codex", codexPluginRoot],
+    ["Cursor", cursorPluginRoot],
   ]) {
     const files = await walkFiles(root);
     assert.ok(files.length <= 512, `${label}: under 512 entries`);
@@ -325,11 +420,17 @@ test("both plugin folders follow the directories' file and policy rules", async 
     );
   }
 
-  // Claude and Codex READMEs stay identical.
+  // Claude, Codex, and Cursor READMEs stay identical.
+  const claudeReadme = await readFile(path.join(pluginRoot, "README.md"), "utf8");
   assert.equal(
-    await readFile(path.join(pluginRoot, "README.md"), "utf8"),
+    claudeReadme,
     await readFile(path.join(codexPluginRoot, "README.md"), "utf8"),
     "Claude and Codex bundles ship the exact same README.md",
+  );
+  assert.equal(
+    claudeReadme,
+    await readFile(path.join(cursorPluginRoot, "README.md"), "utf8"),
+    "Claude and Cursor bundles ship the exact same README.md",
   );
 
   // Anthropic's automated directory policy rules on plugins/opencloud/:

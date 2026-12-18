@@ -13,8 +13,14 @@ export const codexPluginRoot = path.join(
   "plugins",
   "opencloud-codex",
 );
+export const cursorPluginRoot = path.join(
+  repositoryRoot,
+  "plugins",
+  "opencloud-cursor",
+);
 export const pluginIconPath = path.join(pluginRoot, ".claude-plugin", "icon.png");
 export const codexIconPath = path.join(codexPluginRoot, "assets", "icon.png");
+export const cursorIconPath = path.join(cursorPluginRoot, "assets", "icon.png");
 export const skillPath = path.join(
   pluginRoot,
   "skills",
@@ -23,6 +29,18 @@ export const skillPath = path.join(
 );
 export const codexSkillPath = path.join(
   codexPluginRoot,
+  "skills",
+  "build-apps",
+  "SKILL.md",
+);
+export const cursorSkillPath = path.join(
+  cursorPluginRoot,
+  "skills",
+  "build-apps",
+  "SKILL.md",
+);
+export const geminiSkillPath = path.join(
+  repositoryRoot,
   "skills",
   "build-apps",
   "SKILL.md",
