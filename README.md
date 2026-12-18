@@ -1,10 +1,12 @@
 # OpenCloud plugins
 
-The OpenCloud plugin for ChatGPT, Codex, Claude Code, Cowork and Claude chat.
+The OpenCloud plugin for ChatGPT, Codex, Claude Code, Cowork, Claude chat,
+Cursor, Gemini CLI, and MCP Registry clients (VS Code & GitHub Copilot).
 It bundles OpenCloud's hosted connector, `https://mcp.opencloud.ai`, with a
 skill that guides the assistant through OpenCloud's build, preview and publish
-steps. The Claude plugin bundle lives in [`plugins/opencloud`](plugins/opencloud)
-and the ChatGPT/Codex bundle lives in [`plugins/opencloud-codex`](plugins/opencloud-codex);
+steps. The Claude plugin bundle lives in [`plugins/opencloud`](plugins/opencloud),
+the ChatGPT/Codex bundle lives in [`plugins/opencloud-codex`](plugins/opencloud-codex),
+and the Cursor bundle lives in [`plugins/opencloud-cursor`](plugins/opencloud-cursor);
 their shared README is what people see when they browse the plugin.
 
 ## Install in ChatGPT and Codex
@@ -43,11 +45,34 @@ Plugins installed on claude.ai also reach Claude Code as `opencloud@synced`.
 Without the plugin, people can still add `https://mcp.opencloud.ai` under
 **Customize > Connectors**. They then get OpenCloud's tools without the skill.
 
+## Install in Gemini CLI / Antigravity
+
+```bash
+gemini extensions install https://github.com/opencloud-ai/agent-plugins
+```
+
+This repository includes a root `gemini-extension.json` and `skills/build-apps/SKILL.md`
+pointing at `https://mcp.opencloud.ai` with automatic OAuth discovery.
+
+## Install in Cursor
+
+Submit or install the Cursor bundle from `.cursor-plugin/marketplace.json` /
+`plugins/opencloud-cursor` (or install from the Cursor Marketplace once listed).
+
+## Official MCP Registry (VS Code & GitHub Copilot)
+
+`server.json` publishes the remote Streamable HTTP MCP server under
+`ai.opencloud/opencloud` on `registry.modelcontextprotocol.io`.
+
 ## Layout
 
 ```text
 .claude-plugin/marketplace.json     The "opencloud-platform" marketplace for Claude
 .agents/plugins/marketplace.json    The same marketplace for ChatGPT and Codex
+.cursor-plugin/marketplace.json     The same marketplace for Cursor
+gemini-extension.json               Gemini CLI / Antigravity extension manifest
+server.json                         Official MCP Registry manifest (ai.opencloud/opencloud)
+skills/build-apps/SKILL.md          Root skill copy for Gemini CLI extensions (byte-identical)
 plugins/opencloud/                  The Claude plugin bundle
   .claude-plugin/plugin.json        Claude manifest and directory listing fields
   .claude-plugin/icon.png           Canonical listing icon
@@ -59,6 +84,11 @@ plugins/opencloud-codex/            The ChatGPT and Codex plugin bundle
   assets/icon.png                   Listing icon (byte-identical to .claude-plugin/icon.png)
   skills/build-apps/SKILL.md        Shared workflow and safety guide (byte-identical)
   skills/build-apps/agents/         Codex skill interface and MCP dependency metadata
+plugins/opencloud-cursor/           The Cursor Marketplace plugin bundle
+  .cursor-plugin/plugin.json        Cursor plugin manifest
+  mcp.json                          The hosted OpenCloud connector
+  assets/icon.png                   Listing icon (byte-identical)
+  skills/build-apps/SKILL.md        Shared workflow and safety guide (byte-identical)
 scripts/                            Package tests, the live tool check and the OpenAI packager
 submission/                         Notes for the OpenAI and Claude directory submissions
 ```
@@ -88,10 +118,12 @@ claude plugin install opencloud@opencloud-platform
 
 ## Release
 
-1. Raise `version` in both `plugins/opencloud/.claude-plugin/plugin.json` and
-   `plugins/opencloud-codex/.codex-plugin/plugin.json` (and keep shared
-   `SKILL.md`, `README.md`, `LICENSE`, and icon bytes in sync). Claude Code
-   installs a new copy only when `version` changes.
+1. Raise `version` across all manifests (`plugins/opencloud/.claude-plugin/plugin.json`,
+   `plugins/opencloud-codex/.codex-plugin/plugin.json`,
+   `plugins/opencloud-cursor/.cursor-plugin/plugin.json`,
+   `.cursor-plugin/marketplace.json`, `gemini-extension.json`, and `server.json`)
+   and keep shared `SKILL.md`, `README.md`, `LICENSE`, and icon bytes in sync.
+   Claude Code installs a new copy only when `version` changes.
 2. Merge to `main`, then tag the merge commit `vX.Y.Z`.
 3. Point the platform repository's plugin catalogs at the new tag and commit.
 4. For OpenAI's plugin directory, run `npm run package:openai` and upload
@@ -102,6 +134,9 @@ claude plugin install opencloud@opencloud-platform
    new tag on its **Settings** tab in the developer portal, then select
    **Publish update** once the scan passes, as
    [`submission/claude-plugin.md`](submission/claude-plugin.md) describes.
+6. For the Official MCP Registry (`ai.opencloud/opencloud`), run
+   `mcp-publisher login dns --domain opencloud.ai` and `mcp-publisher publish`
+   from the repository root after merging the updated `server.json`.
 
 ## Support and policies
 

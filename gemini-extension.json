@@ -1,0 +1,10 @@
+{
+  "name": "opencloud",
+  "version": "1.2.6",
+  "description": "Make, change, publish, and look after full-stack web apps on OpenCloud.",
+  "mcpServers": {
+    "opencloud": {
+      "httpUrl": "https://mcp.opencloud.ai"
+    }
+  }
+}
