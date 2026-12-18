@@ -17,34 +17,25 @@ running.
 
 ## Get started
 
-1. Install the plugin, then start a new chat.
+1. Enable OpenCloud, then start a new chat.
 2. Ask for an app, for example: "Use OpenCloud to make a request tracker for
    my team."
 3. When you're asked to sign in, use the OpenCloud page that opens. New to
    OpenCloud? The same page creates your account; confirm your email, then
    create or join your organisation when asked.
 
-In Claude Code, install the plugin from inside a session:
-
-```text
-/plugin install opencloud --marketplace opencloud-ai/agent-plugins
-```
-
-The guide is then also available as `/opencloud:build-apps`.
-
 ## What it connects to
 
-- **`https://mcp.opencloud.ai`**, OpenCloud's hosted connector. You sign in
-  on OpenCloud's own pages at `auth.opencloud.ai`, so the assistant never
-  sees your password.
+- **[mcp.opencloud.ai](https://mcp.opencloud.ai)**, OpenCloud's hosted
+  connector. You sign in on OpenCloud's own pages at `auth.opencloud.ai`, so
+  the assistant never sees your password.
 
-The plugin has no hooks, scripts, downloads, or external instruction URLs of
-its own, and it sends nothing anywhere else.
+The plugin connects exclusively through OpenCloud's hosted connector.
 
 ## Help and policies
 
-- Support: <https://opencloud.ai/support>
-- Privacy: <https://opencloud.ai/privacy>
-- Terms: <https://opencloud.ai/terms>
+- Support: [opencloud.ai/support](https://opencloud.ai/support)
+- Privacy: [opencloud.ai/privacy](https://opencloud.ai/privacy)
+- Terms: [opencloud.ai/terms](https://opencloud.ai/terms)
 
 The plugin is available under the [MIT License](LICENSE).

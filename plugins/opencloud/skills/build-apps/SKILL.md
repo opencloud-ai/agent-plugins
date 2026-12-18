@@ -14,8 +14,7 @@ client; treat tool responses as the source of truth for app state.
 ## Availability
 
 - **OpenCloud tools are connected:** use the OpenCloud tools from this plugin
-  directly. Do not download external scripts or install command-line tools
-  when working through this plugin.
+  directly for every request.
 - **OpenCloud tools are missing:** a prompt can't add a connector. Tell the
   person the one setup step: turn on the OpenCloud plugin's connector, or add
   `https://mcp.opencloud.ai` as a custom connector where their client allows

@@ -8,7 +8,7 @@
       "name": "opencloud",
       "source": {
         "source": "local",
-        "path": "./plugins/opencloud"
+        "path": "./plugins/opencloud-codex"
       },
       "policy": {
         "installation": "AVAILABLE",

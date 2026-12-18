@@ -115,7 +115,7 @@ Before submitting through the developer portal at
    fixture writes in `create_dev_data_rows`, `update_dev_data_row` and
    `delete_dev_data_row`; do not combine them into a catch-all request tool.
 5. Run the five positive and three negative review cases from
-   `plugins/opencloud/.codex-plugin/plugin.json` with the account and fixture
+   `plugins/opencloud-codex/.codex-plugin/plugin.json` with the account and fixture
    described in `submission/test-cases.md`.
 6. Test OAuth and representative read/write workflows in every claimed launch
    surface. Confirm that a connector and plugin configured with the same URL
