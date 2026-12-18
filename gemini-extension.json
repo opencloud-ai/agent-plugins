@@ -4,7 +4,10 @@
   "description": "Make, change, publish, and look after full-stack web apps on OpenCloud.",
   "mcpServers": {
     "opencloud": {
-      "httpUrl": "https://mcp.opencloud.ai"
+      "httpUrl": "https://mcp.opencloud.ai",
+      "oauth": {
+        "enabled": true
+      }
     }
   }
 }

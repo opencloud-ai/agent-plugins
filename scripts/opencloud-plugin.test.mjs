@@ -92,6 +92,7 @@ test("the marketplaces list the one OpenCloud plugin for each client", async () 
   assert.equal(cursorMarketplace.plugins[0].name, "opencloud");
   assert.equal(cursorMarketplace.plugins[0].name, cursorManifest.name);
   assert.equal(cursorMarketplace.plugins[0].source, "./plugins/opencloud-cursor");
+  assert.ok(cursorMarketplace.plugins[0].description.length > 0);
 });
 
 test("the manifests carry the fields the directory listings read", async () => {
@@ -120,6 +121,7 @@ test("the manifests carry the fields the directory listings read", async () => {
     "Official MCP Registry server.json ships the same release",
   );
   assert.equal(gemini.name, "opencloud");
+  assert.ok(gemini.description.length > 0);
   assert.equal(
     mcpRegistry.$schema,
     "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
@@ -259,6 +261,9 @@ test("the connectors point at the canonical OpenCloud MCP host", async () => {
   assert.deepEqual((await readJson("gemini-extension.json")).mcpServers, {
     opencloud: {
       httpUrl: endpoint,
+      oauth: {
+        enabled: true,
+      },
     },
   });
   assert.deepEqual((await readJson("server.json")).remotes, [
@@ -296,7 +301,7 @@ test("the skill names OpenCloud's current tools and stays in sync across bundles
   assert.equal(name, "build-apps");
   assert.ok(description.length > 0 && description.length <= 1024);
   // Keep client names out of the skill description every client shows.
-  assert.doesNotMatch(description, /\b(ChatGPT|Codex|Claude|Cowork)\b/);
+  assert.doesNotMatch(description, /\b(ChatGPT|Codex|Claude|Cowork|Cursor|Gemini)\b/);
 
   for (const phrase of [
     "`connect_opencloud`",

@@ -45,19 +45,24 @@ Plugins installed on claude.ai also reach Claude Code as `opencloud@synced`.
 Without the plugin, people can still add `https://mcp.opencloud.ai` under
 **Customize > Connectors**. They then get OpenCloud's tools without the skill.
 
-## Install in Gemini CLI / Antigravity
+## Install in Gemini CLI
 
 ```bash
 gemini extensions install https://github.com/opencloud-ai/agent-plugins
 ```
 
-This repository includes a root `gemini-extension.json` and `skills/build-apps/SKILL.md`
-pointing at `https://mcp.opencloud.ai` with automatic OAuth discovery.
+This repository includes a root `gemini-extension.json` (with OAuth enabled
+for dynamic discovery) and `skills/build-apps/SKILL.md` pointing at
+`https://mcp.opencloud.ai`. Run `/mcp auth opencloud` in Gemini CLI to sign
+in or refresh authentication. Antigravity (`agy`) users can import the
+installed Gemini CLI extension via `agy plugin import gemini`, or add
+`https://mcp.opencloud.ai` directly as a remote MCP server.
 
 ## Install in Cursor
 
-Submit or install the Cursor bundle from `.cursor-plugin/marketplace.json` /
-`plugins/opencloud-cursor` (or install from the Cursor Marketplace once listed).
+Install **OpenCloud** from the Cursor Marketplace once listed, or try the
+Cursor bundle locally by copying or symlinking `plugins/opencloud-cursor`
+into `~/.cursor/plugins/local`.
 
 ## Official MCP Registry (VS Code & GitHub Copilot)
 
@@ -70,7 +75,7 @@ Submit or install the Cursor bundle from `.cursor-plugin/marketplace.json` /
 .claude-plugin/marketplace.json     The "opencloud-platform" marketplace for Claude
 .agents/plugins/marketplace.json    The same marketplace for ChatGPT and Codex
 .cursor-plugin/marketplace.json     The same marketplace for Cursor
-gemini-extension.json               Gemini CLI / Antigravity extension manifest
+gemini-extension.json               Gemini CLI extension manifest
 server.json                         Official MCP Registry manifest (ai.opencloud/opencloud)
 skills/build-apps/SKILL.md          Root skill copy for Gemini CLI extensions (byte-identical)
 plugins/opencloud/                  The Claude plugin bundle
@@ -134,9 +139,16 @@ claude plugin install opencloud@opencloud-platform
    new tag on its **Settings** tab in the developer portal, then select
    **Publish update** once the scan passes, as
    [`submission/claude-plugin.md`](submission/claude-plugin.md) describes.
-6. For the Official MCP Registry (`ai.opencloud/opencloud`), run
-   `mcp-publisher login dns --domain opencloud.ai` and `mcp-publisher publish`
-   from the repository root after merging the updated `server.json`.
+6. For the Official MCP Registry (`ai.opencloud/opencloud`), provide the
+   hex-encoded Ed25519 private key matching the apex `opencloud.ai` DNS TXT
+   record (`v=MCPv1; k=ed25519; p=...`) via the `MCP_PRIVATE_KEY` environment
+   variable (or `--private-key-file <path>`, avoiding passing the key directly
+   on the command line), then run `mcp-publisher login dns --domain opencloud.ai`
+   and `mcp-publisher publish` from the repository root after merging the
+   updated `server.json`.
+7. For the Cursor Marketplace, submit or update `https://github.com/opencloud-ai/agent-plugins`
+   at `https://cursor.com/marketplace/publish` (uses `.cursor-plugin/marketplace.json`
+   and `plugins/opencloud-cursor`).
 
 ## Support and policies
 
